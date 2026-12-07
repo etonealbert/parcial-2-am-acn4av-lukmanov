@@ -1,4 +1,4 @@
-package com.example.albertup.data;
+package com.example.albertup.model;
 
 import androidx.annotation.NonNull;
 

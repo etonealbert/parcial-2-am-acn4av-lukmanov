@@ -1,11 +1,13 @@
-package com.example.albertup;
+package com.example.albertup.ui.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -15,16 +17,17 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.albertup.data.Exercise;
+import com.example.albertup.R;
+import com.example.albertup.model.Exercise;
 import com.example.albertup.data.WorkoutRepository;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.WorkoutSet;
 import com.example.albertup.domain.WorkoutStats;
-import com.example.albertup.ui.Formats;
-import com.example.albertup.ui.HistoryAdapter;
-import com.example.albertup.ui.HistoryItem;
+import com.example.albertup.ui.util.Formats;
+import com.example.albertup.ui.adapter.HistoryAdapter;
+import com.example.albertup.ui.adapter.HistoryItem;
 import com.example.albertup.ui.LoggedSetResult;
 import com.example.albertup.ui.SetFeedback;
-import com.example.albertup.ui.SystemBars;
+import com.example.albertup.ui.util.SystemBars;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -39,6 +42,7 @@ public class HistoryActivity extends AppCompatActivity implements HistoryAdapter
 
     private static final String TAG = "HistoryActivity";
 
+    private final Runnable dataListener = this::reload;
     private WorkoutRepository repository;
     private HistoryAdapter adapter;
 
@@ -58,7 +62,7 @@ public class HistoryActivity extends AppCompatActivity implements HistoryAdapter
                         : null;
                 if (logged != null) {
                     reload();
-                    SetFeedback.show(root, fabLog, logged, repository, this::reload);
+                    SetFeedback.show(root, fabLog, logged, repository);
                 }
             });
 
@@ -118,8 +122,15 @@ public class HistoryActivity extends AppCompatActivity implements HistoryAdapter
     @Override
     protected void onResume() {
         super.onResume();
+        repository.addListener(dataListener);
         // Data may have changed on other screens, and "Hoy"/"Ayer" depend on the current date.
         reload();
+    }
+
+    @Override
+    protected void onPause() {
+        repository.removeListener(dataListener);
+        super.onPause();
     }
 
     @Nullable
@@ -183,13 +194,18 @@ public class HistoryActivity extends AppCompatActivity implements HistoryAdapter
 
     @Override
     public void onDelete(@NonNull WorkoutSet set) {
-        if (!repository.deleteSet(set.getId())) {
-            reload();
+        try {
+            if (!repository.deleteSet(set.getId())) {
+                Toast.makeText(this, R.string.error_set_not_found, Toast.LENGTH_SHORT).show();
+                reload();
+                return;
+            }
+        } catch (SQLiteException e) {
+            Toast.makeText(this, R.string.error_set_storage, Toast.LENGTH_SHORT).show();
             return;
         }
-        reload();
         SetFeedback.show(root, fabLog,
-                new LoggedSetResult(LoggedSetResult.Action.DELETED, set, false),
-                repository, this::reload);
+                new LoggedSetResult(LoggedSetResult.Action.DELETED, set, false, repository.getOwner()),
+                repository);
     }
 }

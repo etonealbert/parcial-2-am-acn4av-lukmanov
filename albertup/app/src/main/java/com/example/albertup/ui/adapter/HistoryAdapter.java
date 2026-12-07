@@ -1,4 +1,4 @@
-package com.example.albertup.ui;
+package com.example.albertup.ui.adapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -15,8 +15,9 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.albertup.ui.util.Formats;
 import com.example.albertup.R;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.WorkoutSet;
 
 import java.util.Objects;
 

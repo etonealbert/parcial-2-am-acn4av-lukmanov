@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".SettingsActivity">
+    tools:context=".ui.activity.SettingsActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         style="@style/Widget.AlberTUP.Toolbar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="?attr/actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,8 +21,8 @@
         app:title="@string/settings_title" />
 
     <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
+        android:layout_height="@dimen/layout_flexible_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -206,8 +206,7 @@
                             android:layout_marginStart="@dimen/spacing_large"
                             android:layout_marginEnd="@dimen/spacing_large"
                             android:accessibilityLiveRegion="polite"
-                            android:gravity="center"
-                            tools:text="100 reps" />
+                            android:gravity="center" />
 
                         <Button
                             android:id="@+id/btnGoalPlus"
@@ -223,7 +222,7 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Account and cloud backup (Firebase) -->
+            <!-- Account and cloud sync (Firebase) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.AlberTUP.Card"
                 android:layout_width="match_parent"
@@ -250,8 +249,7 @@
                         style="@style/Widget.AlberTUP.Text.Caption"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_xsmall"
-                        tools:text="Firebase no está configurado en esta compilación." />
+                        android:layout_marginTop="@dimen/spacing_xsmall" />
 
                     <Button
                         android:id="@+id/btnOpenAccount"

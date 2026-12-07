@@ -1,11 +1,13 @@
-package com.example.albertup;
+package com.example.albertup.ui.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.IdRes;
@@ -14,12 +16,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
-import com.example.albertup.cloud.CloudBackup;
+import com.example.albertup.R;
+import com.example.albertup.AlberTupApplication;
+import com.example.albertup.cloud.CloudSync;
 import com.example.albertup.data.AppSettings;
-import com.example.albertup.ui.Formats;
-import com.example.albertup.ui.SystemBars;
+import com.example.albertup.data.WorkoutRepository;
+import com.example.albertup.ui.util.Formats;
+import com.example.albertup.ui.util.SystemBars;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 import java.util.Locale;
@@ -34,7 +38,10 @@ public class SettingsActivity extends AppCompatActivity {
     private static final String LANGUAGE_SPANISH = "es";
     private static final String LANGUAGE_ENGLISH = "en";
 
+    private final Runnable dataListener = this::renderAccountAndGoal;
     private AppSettings settings;
+    private WorkoutRepository repository;
+    private CloudSync cloud;
     private TextView tvGoalValue;
     private Button btnGoalMinus;
     private Button btnGoalPlus;
@@ -52,6 +59,8 @@ public class SettingsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
         SystemBars.applyPadding(findViewById(R.id.root), false);
         settings = new AppSettings(this);
+        repository = WorkoutRepository.getInstance(this);
+        cloud = AlberTupApplication.cloud(this);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
@@ -71,7 +80,6 @@ public class SettingsActivity extends AppCompatActivity {
         btnGoalPlus = findViewById(R.id.btnGoalPlus);
         btnGoalMinus.setOnClickListener(v -> changeGoal(-AppSettings.DAILY_GOAL_STEP));
         btnGoalPlus.setOnClickListener(v -> changeGoal(AppSettings.DAILY_GOAL_STEP));
-        renderGoal(settings.getDailyGoal());
 
         tvAccountStatus = findViewById(R.id.tvAccountStatus);
         findViewById(R.id.btnOpenAccount).setOnClickListener(v ->
@@ -81,15 +89,23 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        renderAccountStatus();
+        repository.addListener(dataListener);
+        renderAccountAndGoal();
     }
 
-    private void renderAccountStatus() {
-        if (!CloudBackup.isConfigured(this)) {
+    @Override
+    protected void onPause() {
+        repository.removeListener(dataListener);
+        super.onPause();
+    }
+
+    private void renderAccountAndGoal() {
+        renderGoal(repository.getDailyGoal());
+        if (cloud.getAuth() == null) {
             tvAccountStatus.setText(R.string.settings_account_not_configured);
             return;
         }
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        FirebaseUser user = cloud.getUser();
         if (user == null) {
             tvAccountStatus.setText(R.string.settings_account_signed_out);
         } else {
@@ -107,10 +123,11 @@ public class SettingsActivity extends AppCompatActivity {
         return first != null ? first.getLanguage() : LANGUAGE_SYSTEM;
     }
 
-    private static void applyLanguage(@NonNull String language) {
+    private void applyLanguage(@NonNull String language) {
         if (language.equals(currentLanguage())) {
             return;
         }
+        Toast.makeText(this, R.string.settings_language_updated, Toast.LENGTH_SHORT).show();
         // Persisted by AppCompat (autoStoreLocales below API 33, the system on API 33+).
         AppCompatDelegate.setApplicationLocales(language.isEmpty()
                 ? LocaleListCompat.getEmptyLocaleList()
@@ -145,6 +162,7 @@ public class SettingsActivity extends AppCompatActivity {
             return;
         }
         settings.setNightMode(mode);
+        Toast.makeText(this, R.string.settings_theme_updated, Toast.LENGTH_SHORT).show();
         AppCompatDelegate.setDefaultNightMode(mode);
     }
 
@@ -170,9 +188,14 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void changeGoal(int delta) {
-        int goal = AppSettings.clampGoal(settings.getDailyGoal() + delta);
-        settings.setDailyGoal(goal);
-        renderGoal(goal);
+        int goal = AppSettings.clampGoal(repository.getDailyGoal() + delta);
+        try {
+            repository.setDailyGoal(goal);
+            Toast.makeText(this, getString(R.string.settings_goal_updated, Formats.reps(this, goal)),
+                    Toast.LENGTH_SHORT).show();
+        } catch (SQLiteException e) {
+            Toast.makeText(this, R.string.error_goal_storage, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void renderGoal(int goal) {

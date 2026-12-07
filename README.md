@@ -1,42 +1,30 @@
 # AlberTUP
 
-App Android para registrar series de **flexiones de brazos** y **dominadas**: meta diaria,
-racha, récords personales, historial editable y guías de técnica con contenido de Wikipedia.
-Proyecto del **Parcial 2** de Aplicaciones Móviles (Escuela Da Vinci).
+App Android para registrar series de **flexiones de brazos** y **dominadas**. Muestra la meta diaria, la racha, los récords, el historial editable y guías con contenido de Wikipedia. Proyecto del **Final de Aplicaciones Móviles** de Escuela Da Vinci.
 
-![Inicio de AlberTUP (mockup)](docs/mockups/01-inicio.svg)
+![Mockup de Inicio](docs/mockups/01-inicio.svg)
 
-## Documentación
+## Requisitos del final
 
-- 📄 [Informe del parcial](docs/INFORME.md): idea, pantallas, navegación, pruebas y fuentes.
-- 🔥 [Firebase](docs/FIREBASE.md): estado de la integración inicial y pasos para activarla.
+- [x] **Firebase Authentication.** Crear cuenta, iniciar y cerrar sesión con correo y contraseña desde **Ajustes → Gestionar cuenta**. Cuenta muestra la sesión y el estado de sincronización.
+- [x] **Firestore.** Lectura y escritura de la meta en `users/{uid}`. Alta, consulta, edición y eliminación de series en `users/{uid}/sets/{uuid}`, con sincronización automática y almacenamiento local en SQLite.
+- [x] **Layouts XML e interacción.** `ConstraintLayout` como contenedor de las pantallas, `LinearLayout` vertical y horizontal, `Button` y `TextView`. Los controles actualizan listas, totales y estados visibles.
+- [x] **Navegación y datos.** Los `Intent` transportan el ejercicio, el filtro o el ID de serie. La pantalla de registro devuelve el resultado al volver.
+- [x] **Feedback.** Toasts de operaciones y errores, con Snackbar y **Deshacer** al crear o eliminar series.
+- [x] **Recursos.** Texto y plurales en inglés y español, más colores y dimensiones reutilizables.
+- [x] **Contenido en línea.** Retrofit y Gson para Wikipedia, Glide para fotos de Wikimedia Commons, créditos, carga, reintento y copia local del texto.
+- [x] **Organización.** Activities, adaptador, utilidades de UI, modelos, repositorio SQLite, sincronización y capa de red en paquetes separados.
 
-## Videos de demostración
+## Configuración y compilación
 
-- [Recorrido por la app](docs/videos/albertup-walkthrough.mp4): registrar y editar una serie,
-  consultar el historial y la guía, y cambiar idioma y tema.
-- [Respaldo en Firebase](docs/videos/firebase-backup.mp4): respaldo manual de una serie con una
-  cuenta temporal de prueba. El video muestra una sesión ya iniciada; no muestra el registro ni el
-  inicio de sesión.
+1. Seguí la [configuración de Firebase](docs/FIREBASE.md) para registrar `com.example.albertup`, descargar `albertup/app/google-services.json`, habilitar Email/Password y publicar las reglas.
+2. Con JDK 17 y Android SDK API 36, entrá en `albertup/` y ejecutá `./gradlew testDebugUnitTest lintDebug`. La app usa Java 11 y requiere Android 7.0 (API 24) o superior.
+3. Para verificar el flujo del final con el proyecto Firebase configurado, seguí el [guion de comprobación](docs/FIREBASE.md#comprobación-para-la-entrega).
 
-Los videos son capturas del emulador Android y no tienen audio.
+El repositorio incluye [una plantilla de configuración](albertup/app/google-services.json.example). Una compilación desde el repositorio sin el archivo real muestra las instrucciones de configuración en **Cuenta** y permite comprobar las pantallas y el almacenamiento local.
 
-## Funcionalidades
+## Informe y videos
 
-- 6 pantallas: Inicio, Registrar/editar serie, Historial, Guía de ejercicio, Ajustes y Cuenta.
-- Datos persistentes en SQLite; totales, récords y racha calculados por día local.
-- Editar y eliminar series con *Deshacer*; validación y confirmación de valores inusuales.
-- Contenido en línea (Retrofit + Gson) y fotos (Glide) desde Wikipedia/Wikimedia Commons, con
-  créditos y copia sin conexión.
-- Español e inglés con selector de idioma dentro de la app; tema claro/oscuro; meta configurable.
-- Firebase Auth + Firestore (opcional, requiere configuración).
-
-## Compilar y ejecutar
-
-1. Abrir la carpeta `albertup/` en Android Studio y sincronizar Gradle.
-2. Ejecutar la configuración **app** en un dispositivo o emulador con Android 7.0 (API 24) o
-   superior.
-3. Pruebas unitarias: `cd albertup && ./gradlew testDebugUnitTest`.
-
-Tecnologías: Java 11, layouts XML, Material Components 1.13, AndroidX, SQLite, Retrofit 3,
-Glide 5, Firebase BoM 35.
+- [Informe del final](docs/INFORME.md) con el recorrido de las seis pantallas, los mockups y la persistencia.
+- [Recorrido de la versión del parcial](docs/videos/albertup-walkthrough.mp4).
+- [Respaldo en la versión del parcial](docs/videos/firebase-backup.mp4). Este video histórico muestra el flujo anterior de respaldo manual. El guion de entrega de esta versión incluye registro, inicio de sesión y CRUD sincronizado en Firestore.

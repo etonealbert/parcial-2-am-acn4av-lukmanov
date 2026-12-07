@@ -2,7 +2,7 @@ package com.example.albertup.domain;
 
 import androidx.annotation.Nullable;
 
-import com.example.albertup.data.Exercise;
+import com.example.albertup.model.Exercise;
 
 /** Validation rules for the number of repetitions in a set. */
 public final class RepsPolicy {

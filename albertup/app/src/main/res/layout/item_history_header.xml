@@ -11,14 +11,12 @@
         android:id="@+id/tvDay"
         style="@style/Widget.AlberTUP.Text.SectionTitle"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        tools:text="Hoy" />
+        android:layout_height="wrap_content" />
 
     <TextView
         android:id="@+id/tvDaySummary"
         style="@style/Widget.AlberTUP.Text.Caption"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        tools:text="3 series · 45 reps" />
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

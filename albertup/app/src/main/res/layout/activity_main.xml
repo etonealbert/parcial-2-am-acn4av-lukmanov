@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".MainActivity">
+    tools:context=".ui.activity.MainActivity">
 
     <ScrollView
         android:id="@+id/scrollMain"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
+        android:layout_height="@dimen/layout_flexible_size"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/fab_clearance"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -44,7 +44,7 @@
                     android:src="@drawable/ic_brand_mark" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical">
@@ -60,8 +60,7 @@
                         android:id="@+id/tvDate"
                         style="@style/Widget.AlberTUP.Text.Secondary"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        tools:text="Martes, 17 de noviembre" />
+                        android:layout_height="wrap_content" />
 
                 </LinearLayout>
 
@@ -99,8 +98,7 @@
                 android:paddingEnd="@dimen/spacing_large"
                 android:textStyle="bold"
                 app:drawableStartCompat="@drawable/ic_flame"
-                app:drawableTint="@color/accent_volt"
-                tools:text="Racha de 3 días" />
+                app:drawableTint="@color/accent_volt" />
 
             <!-- Today -->
             <com.google.android.material.card.MaterialCardView
@@ -130,7 +128,7 @@
                         android:orientation="horizontal">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/layout_flexible_size"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
@@ -139,8 +137,7 @@
                                 android:id="@+id/tvTodayRepsValue"
                                 style="@style/Widget.AlberTUP.Text.StatNumber"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                tools:text="45" />
+                                android:layout_height="wrap_content" />
 
                             <TextView
                                 style="@style/Widget.AlberTUP.Text.Caption"
@@ -151,7 +148,7 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/layout_flexible_size"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
@@ -160,8 +157,7 @@
                                 android:id="@+id/tvTodaySetsValue"
                                 style="@style/Widget.AlberTUP.Text.StatNumber"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                tools:text="3" />
+                                android:layout_height="wrap_content" />
 
                             <TextView
                                 style="@style/Widget.AlberTUP.Text.Caption"
@@ -172,7 +168,7 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="@dimen/layout_flexible_size"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:orientation="vertical">
@@ -181,8 +177,7 @@
                                 android:id="@+id/tvGoalPercent"
                                 style="@style/Widget.AlberTUP.Text.StatNumber"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                tools:text="45 %" />
+                                android:layout_height="wrap_content" />
 
                             <TextView
                                 style="@style/Widget.AlberTUP.Text.Caption"
@@ -210,8 +205,7 @@
                         style="@style/Widget.AlberTUP.Text.Secondary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_small"
-                        tools:text="45 de 100 reps" />
+                        android:layout_marginTop="@dimen/spacing_small" />
 
                     <TextView
                         android:id="@+id/tvMotivation"
@@ -220,8 +214,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xsmall"
                         android:accessibilityLiveRegion="polite"
-                        android:textStyle="bold"
-                        tools:text="¡Faltan 55 reps para tu meta! Seguí así." />
+                        android:textStyle="bold" />
 
                 </LinearLayout>
 
@@ -246,7 +239,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPushUp"
                     style="@style/Widget.AlberTUP.Card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="match_parent"
                     android:layout_marginEnd="@dimen/spacing_small"
                     android:layout_weight="1"
@@ -276,8 +269,7 @@
                             android:id="@+id/tvPushUpStats"
                             style="@style/Widget.AlberTUP.Text.Caption"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            tools:text="Hoy: 30 · Récord: 25" />
+                            android:layout_height="wrap_content" />
 
                         <Button
                             android:id="@+id/btnLogPushUp"
@@ -303,7 +295,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPullUp"
                     style="@style/Widget.AlberTUP.Card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     app:contentPadding="@dimen/spacing_medium">
@@ -332,8 +324,7 @@
                             android:id="@+id/tvPullUpStats"
                             style="@style/Widget.AlberTUP.Text.Caption"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            tools:text="Hoy: 12 · Récord: 10" />
+                            android:layout_height="wrap_content" />
 
                         <Button
                             android:id="@+id/btnLogPullUp"
@@ -369,10 +360,9 @@
                 <TextView
                     android:id="@+id/tvTodaysSetsTitle"
                     style="@style/Widget.AlberTUP.Text.SectionTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    tools:text="Series de hoy (3)" />
+                    android:layout_weight="1" />
 
                 <Button
                     android:id="@+id/btnViewHistory"
@@ -399,7 +389,7 @@
 
                 <TextView
                     style="@style/Widget.AlberTUP.Text.Secondary"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_large"
                     android:layout_weight="1"
@@ -431,7 +421,7 @@
 
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.AlberTUP.Card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="match_parent"
                     android:layout_marginEnd="@dimen/spacing_small"
                     android:layout_weight="1">
@@ -460,8 +450,7 @@
                             style="@style/Widget.AlberTUP.Text.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xsmall"
-                            tools:text="25 reps" />
+                            android:layout_marginTop="@dimen/spacing_xsmall" />
 
                     </LinearLayout>
 
@@ -469,7 +458,7 @@
 
                 <com.google.android.material.card.MaterialCardView
                     style="@style/Widget.AlberTUP.Card"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="match_parent"
                     android:layout_weight="1">
 
@@ -497,8 +486,7 @@
                             style="@style/Widget.AlberTUP.Text.SectionTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xsmall"
-                            tools:text="12 reps" />
+                            android:layout_marginTop="@dimen/spacing_xsmall" />
 
                     </LinearLayout>
 
@@ -527,15 +515,13 @@
                         android:id="@+id/tvPrTotalValue"
                         style="@style/Widget.AlberTUP.Text.StatNumber"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        tools:text="1.240 reps" />
+                        android:layout_height="wrap_content" />
 
                     <TextView
                         android:id="@+id/tvPrTotalSets"
                         style="@style/Widget.AlberTUP.Text"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        tools:text="en 64 series" />
+                        android:layout_height="wrap_content" />
 
                 </LinearLayout>
 

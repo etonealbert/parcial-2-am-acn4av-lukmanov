@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".LogWorkoutActivity">
+    tools:context=".ui.activity.LogWorkoutActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         style="@style/Widget.AlberTUP.Toolbar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="?attr/actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,8 +22,8 @@
 
     <ScrollView
         android:id="@+id/scroll"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
+        android:layout_height="@dimen/layout_flexible_size"
         android:fillViewport="true"
         app:layout_constraintBottom_toTopOf="@id/bottomBar"
         app:layout_constraintEnd_toEndOf="parent"
@@ -54,7 +54,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPushUp"
                     style="@style/Widget.AlberTUP.Card.Selectable"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="match_parent"
                     android:layout_marginEnd="@dimen/spacing_small"
                     android:layout_weight="1"
@@ -89,8 +89,7 @@
                             style="@style/Widget.AlberTUP.Text.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            tools:text="Récord: 25" />
+                            android:gravity="center" />
 
                     </LinearLayout>
 
@@ -99,7 +98,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardPullUp"
                     style="@style/Widget.AlberTUP.Card.Selectable"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:checkable="true"
@@ -133,8 +132,7 @@
                             style="@style/Widget.AlberTUP.Text.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            tools:text="Sin récord aún" />
+                            android:gravity="center" />
 
                     </LinearLayout>
 
@@ -168,7 +166,7 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilReps"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_small"
                     android:layout_marginEnd="@dimen/spacing_small"
@@ -185,8 +183,7 @@
                         android:inputType="number"
                         android:maxLength="3"
                         android:textSize="@dimen/rep_input_text_size"
-                        android:textStyle="bold"
-                        tools:text="12" />
+                        android:textStyle="bold" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -217,37 +214,33 @@
                 <Button
                     android:id="@+id/btnQuick1"
                     style="@style/Widget.AlberTUP.Button.QuickPick"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/spacing_small"
-                    android:layout_weight="1"
-                    tools:text="5" />
+                    android:layout_weight="1" />
 
                 <Button
                     android:id="@+id/btnQuick2"
                     style="@style/Widget.AlberTUP.Button.QuickPick"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/spacing_small"
-                    android:layout_weight="1"
-                    tools:text="10" />
+                    android:layout_weight="1" />
 
                 <Button
                     android:id="@+id/btnQuick3"
                     style="@style/Widget.AlberTUP.Button.QuickPick"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/spacing_small"
-                    android:layout_weight="1"
-                    tools:text="15" />
+                    android:layout_weight="1" />
 
                 <Button
                     android:id="@+id/btnQuick4"
                     style="@style/Widget.AlberTUP.Button.QuickPick"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    tools:text="20" />
+                    android:layout_weight="1" />
 
             </LinearLayout>
 
@@ -274,11 +267,10 @@
                     <TextView
                         android:id="@+id/tvRecordHint"
                         style="@style/Widget.AlberTUP.Text"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/layout_flexible_size"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:accessibilityLiveRegion="polite"
-                        tools:text="Tu mejor serie: 25 flexiones." />
+                        android:accessibilityLiveRegion="polite" />
 
                 </LinearLayout>
 
@@ -291,7 +283,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_large"
                 android:visibility="gone"
-                tools:text="Registrada: Martes, 17 de noviembre · 08:12. Al editar se conserva la fecha original."
                 tools:visibility="visible" />
 
         </LinearLayout>
@@ -300,7 +291,7 @@
 
     <LinearLayout
         android:id="@+id/bottomBar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:orientation="vertical"

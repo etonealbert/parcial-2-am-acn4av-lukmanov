@@ -1,15 +1,15 @@
-package com.example.albertup;
+package com.example.albertup.ui.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Patterns;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -17,14 +17,15 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.albertup.cloud.CloudBackup;
-import com.example.albertup.data.AppSettings;
+import com.example.albertup.R;
+import com.example.albertup.AlberTupApplication;
+import com.example.albertup.cloud.CloudSync;
 import com.example.albertup.data.WorkoutRepository;
-import com.example.albertup.data.WorkoutSet;
-import com.example.albertup.ui.Formats;
-import com.example.albertup.ui.SystemBars;
+import com.example.albertup.ui.util.Formats;
+import com.example.albertup.ui.util.SystemBars;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.FirebaseNetworkException;
@@ -36,25 +37,16 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestoreException;
 
-import java.util.List;
-
-/**
- * Optional account (Firebase Auth, email and password) and manual backup to Cloud Firestore.
- * Without Firebase configuration the screen explains how to enable it and nothing else breaks.
- */
+/** Email/password authentication and the account's Firestore synchronization status. */
 public class AccountActivity extends AppCompatActivity {
 
     private static final int MIN_PASSWORD_LENGTH = 6;
-    /** Firestore queues writes while offline; stop the spinner instead of waiting forever. */
-    private static final long BACKUP_TIMEOUT_MS = 20_000L;
+    private final Runnable syncListener = this::render;
+    private final FirebaseAuth.AuthStateListener authListener = auth -> render();
 
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable backupTimeout = this::onBackupTimeout;
-
-    private AppSettings settings;
-    private boolean configured;
+    private WorkoutRepository repository;
+    private CloudSync cloud;
     private boolean busy;
 
     private View cardNotConfigured;
@@ -67,10 +59,12 @@ public class AccountActivity extends AppCompatActivity {
     private TextInputEditText etPassword;
     private Button btnSignIn;
     private Button btnCreateAccount;
-    private Button btnBackup;
+    private Button btnRetrySync;
+    private Button btnImport;
     private Button btnSignOut;
     private TextView tvSignedInAs;
-    private TextView tvLastBackup;
+    private TextView tvSyncStatus;
+    private TextView tvProfileGoal;
     private TextView tvProgress;
     private TextView tvAccountMessage;
 
@@ -85,8 +79,8 @@ public class AccountActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_account);
         SystemBars.applyPadding(findViewById(R.id.root), true);
-        settings = new AppSettings(this);
-        configured = CloudBackup.isConfigured(this);
+        repository = WorkoutRepository.getInstance(this);
+        cloud = AlberTupApplication.cloud(this);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
@@ -101,16 +95,19 @@ public class AccountActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnSignIn = findViewById(R.id.btnSignIn);
         btnCreateAccount = findViewById(R.id.btnCreateAccount);
-        btnBackup = findViewById(R.id.btnBackup);
+        btnRetrySync = findViewById(R.id.btnRetrySync);
+        btnImport = findViewById(R.id.btnImport);
         btnSignOut = findViewById(R.id.btnSignOut);
         tvSignedInAs = findViewById(R.id.tvSignedInAs);
-        tvLastBackup = findViewById(R.id.tvLastBackup);
+        tvSyncStatus = findViewById(R.id.tvSyncStatus);
+        tvProfileGoal = findViewById(R.id.tvProfileGoal);
         tvProgress = findViewById(R.id.tvProgress);
         tvAccountMessage = findViewById(R.id.tvAccountMessage);
 
         btnSignIn.setOnClickListener(v -> submit(false));
         btnCreateAccount.setOnClickListener(v -> submit(true));
-        btnBackup.setOnClickListener(v -> backUp());
+        btnRetrySync.setOnClickListener(v -> cloud.retry());
+        btnImport.setOnClickListener(v -> confirmImport());
         btnSignOut.setOnClickListener(v -> signOut());
         etPassword.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -119,22 +116,34 @@ public class AccountActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        FirebaseAuth auth = cloud.getAuth();
+        if (auth != null) {
+            auth.addAuthStateListener(authListener);
+        }
+        cloud.addListener(syncListener);
+        repository.addListener(syncListener);
         render();
     }
 
     @Override
-    protected void onDestroy() {
-        handler.removeCallbacks(backupTimeout);
-        super.onDestroy();
-    }
-
-    @Nullable
-    private FirebaseUser currentUser() {
-        return configured ? FirebaseAuth.getInstance().getCurrentUser() : null;
+    protected void onStop() {
+        cloud.removeListener(syncListener);
+        repository.removeListener(syncListener);
+        FirebaseAuth auth = cloud.getAuth();
+        if (auth != null) {
+            auth.removeAuthStateListener(authListener);
+        }
+        super.onStop();
     }
 
     private void render() {
-        FirebaseUser user = currentUser();
+        boolean configured = cloud.getAuth() != null;
+        FirebaseUser user = cloud.getUser();
         cardNotConfigured.setVisibility(configured ? View.GONE : View.VISIBLE);
         signedOutGroup.setVisibility(configured && user == null ? View.VISIBLE : View.GONE);
         signedInGroup.setVisibility(user != null ? View.VISIBLE : View.GONE);
@@ -144,15 +153,24 @@ public class AccountActivity extends AppCompatActivity {
         String email = user.getEmail();
         tvSignedInAs.setText(getString(R.string.account_signed_in_as,
                 email != null ? email : user.getUid()));
-        long lastBackupAt = settings.getLastBackupAt(user.getUid());
-        tvLastBackup.setText(lastBackupAt > 0
-                ? getString(R.string.account_last_backup, Formats.dateTime(this, lastBackupAt),
-                Formats.sets(this, settings.getLastBackupCount(user.getUid())))
-                : getString(R.string.account_no_backup));
+        WorkoutRepository.Profile profile = repository.getProfile(user.getUid());
+        tvProfileGoal.setVisibility(profile == null ? View.GONE : View.VISIBLE);
+        if (profile != null) {
+            tvProfileGoal.setText(getString(R.string.account_profile_goal, Formats.reps(this, profile.goal)));
+        }
+
+        CloudSync.Status status = cloud.getStatus();
+        tvSyncStatus.setText(status.message);
+        btnRetrySync.setVisibility(status == CloudSync.Status.PENDING
+                || status == CloudSync.Status.DENIED || status == CloudSync.Status.FAILED
+                ? View.VISIBLE : View.GONE);
+        btnImport.setVisibility(repository.hasGuestSets() ? View.VISIBLE : View.GONE);
+        btnImport.setEnabled(status == CloudSync.Status.SYNCED);
     }
 
     private void submit(boolean createAccount) {
-        if (busy || !configured) {
+        FirebaseAuth auth = cloud.getAuth();
+        if (busy || auth == null || auth.getCurrentUser() != null) {
             return;
         }
         String email = textOf(etEmail).trim();
@@ -164,33 +182,33 @@ public class AccountActivity extends AppCompatActivity {
             tilEmail.setError(getString(R.string.account_error_email));
             valid = false;
         }
-        if (password.length() < MIN_PASSWORD_LENGTH) {
-            tilPassword.setError(getString(R.string.account_error_password_length,
-                    MIN_PASSWORD_LENGTH));
+        if (password.isEmpty() || (createAccount && password.length() < MIN_PASSWORD_LENGTH)) {
+            tilPassword.setError(createAccount
+                    ? getString(R.string.account_error_password_length, MIN_PASSWORD_LENGTH)
+                    : getString(R.string.account_error_password_required));
             valid = false;
         }
         if (!valid) {
+            Toast.makeText(this, R.string.account_error_form, Toast.LENGTH_SHORT).show();
             return;
         }
 
         showMessage(null);
         setBusy(true, createAccount
                 ? R.string.account_progress_creating : R.string.account_progress_signing_in);
-        FirebaseAuth auth = FirebaseAuth.getInstance();
         Task<AuthResult> task = createAccount
                 ? auth.createUserWithEmailAndPassword(email, password)
                 : auth.signInWithEmailAndPassword(email, password);
         task.addOnCompleteListener(result -> {
-            if (isDestroyed()) {
+            if (isDestroyed() || isFinishing()) {
                 return;
             }
             setBusy(false, 0);
             if (result.isSuccessful()) {
                 etPassword.setText(null);
-                showMessage(getString(createAccount
-                        ? R.string.account_created : R.string.account_signed_in));
+                announce(createAccount ? R.string.account_created : R.string.account_signed_in);
             } else {
-                showMessage(getString(authErrorMessage(result.getException())));
+                announce(authErrorMessage(result.getException()));
             }
             render();
         });
@@ -218,64 +236,50 @@ public class AccountActivity extends AppCompatActivity {
         return R.string.account_error_generic;
     }
 
-    private void backUp() {
-        FirebaseUser user = currentUser();
-        if (busy || user == null) {
-            render();
+    private void confirmImport() {
+        FirebaseUser user = cloud.getUser();
+        if (user == null) {
             return;
         }
-        List<WorkoutSet> sets = WorkoutRepository.getInstance(this).getAllSets(null);
-        if (sets.isEmpty()) {
-            showMessage(getString(R.string.account_backup_empty));
-            return;
-        }
-        showMessage(null);
-        setBusy(true, R.string.account_progress_backup);
-        handler.postDelayed(backupTimeout, BACKUP_TIMEOUT_MS);
         String uid = user.getUid();
-        CloudBackup.backUp(user, sets, new CloudBackup.Listener() {
-            @Override
-            public void onSuccess(int backedUpSets) {
-                handler.removeCallbacks(backupTimeout);
-                settings.setLastBackup(uid, System.currentTimeMillis(), backedUpSets);
-                if (isDestroyed()) {
-                    return;
-                }
-                setBusy(false, 0);
-                showMessage(getString(R.string.account_backup_done,
-                        Formats.sets(AccountActivity.this, backedUpSets)));
-                render();
-            }
-
-            @Override
-            public void onFailure(@NonNull Exception error) {
-                handler.removeCallbacks(backupTimeout);
-                if (isDestroyed()) {
-                    return;
-                }
-                setBusy(false, 0);
-                boolean denied = error instanceof FirebaseFirestoreException
-                        && ((FirebaseFirestoreException) error).getCode()
-                        == FirebaseFirestoreException.Code.PERMISSION_DENIED;
-                showMessage(getString(denied
-                        ? R.string.account_backup_denied : R.string.account_backup_failed));
-                render();
-            }
-        });
-    }
-
-    private void onBackupTimeout() {
-        setBusy(false, 0);
-        showMessage(getString(R.string.account_backup_pending));
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.account_import)
+                .setMessage(R.string.account_import_confirm)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_import, (dialog, which) -> {
+                    FirebaseUser currentUser = cloud.getUser();
+                    if (currentUser == null || !uid.equals(currentUser.getUid())
+                            || !uid.equals(repository.getOwner())) {
+                        announce(R.string.error_account_changed);
+                        return;
+                    }
+                    if (cloud.getStatus() != CloudSync.Status.SYNCED) {
+                        announce(R.string.sync_pending);
+                        return;
+                    }
+                    try {
+                        repository.importGuestSets();
+                        announce(R.string.account_import_done);
+                    } catch (SQLiteException e) {
+                        announce(R.string.error_set_storage);
+                    }
+                })
+                .show();
     }
 
     private void signOut() {
-        if (busy || !configured) {
+        FirebaseAuth auth = cloud.getAuth();
+        if (busy || auth == null || auth.getCurrentUser() == null) {
             return;
         }
-        FirebaseAuth.getInstance().signOut();
-        showMessage(getString(R.string.account_signed_out));
+        auth.signOut();
+        announce(R.string.account_signed_out);
         render();
+    }
+
+    private void announce(@StringRes int message) {
+        showMessage(getString(message));
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     private void setBusy(boolean value, @StringRes int progressText) {
@@ -288,7 +292,6 @@ public class AccountActivity extends AppCompatActivity {
         etPassword.setEnabled(!value);
         btnSignIn.setEnabled(!value);
         btnCreateAccount.setEnabled(!value);
-        btnBackup.setEnabled(!value);
         btnSignOut.setEnabled(!value);
     }
 

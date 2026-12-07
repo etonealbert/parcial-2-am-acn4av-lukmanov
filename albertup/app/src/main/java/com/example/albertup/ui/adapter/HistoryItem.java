@@ -1,12 +1,13 @@
-package com.example.albertup.ui;
+package com.example.albertup.ui.adapter;
 
 import android.content.Context;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.albertup.ui.util.Formats;
 import com.example.albertup.R;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.WorkoutSet;
 import com.example.albertup.domain.LocalDay;
 import com.example.albertup.domain.WorkoutStats;
 

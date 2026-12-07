@@ -2,8 +2,10 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-// Firebase is optional. See docs/FIREBASE.md for setup.
-if (file("google-services.json").exists()) {
+// The exam build uses the real Firebase client from the Firebase Console.
+// A clean checkout or the committed example can build without an initialized Firebase app.
+val googleServicesConfig = file("google-services.json")
+if (googleServicesConfig.isFile && "REPLACE_WITH_" !in googleServicesConfig.readText()) {
     apply(plugin = "com.google.gms.google-services")
 }
 

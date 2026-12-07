@@ -1,0 +1,195 @@
+<resources>
+    <string name="pushups">Flexiones</string>
+    <string name="pullups">Dominadas</string>
+    <string name="decrease_desc">Restar una repetición</string>
+    <string name="increase_desc">Sumar una repetición</string>
+
+    <!-- Dashboard -->
+    <string name="desc_logo">Logo de AlberTUP</string>
+    <string name="streak_none">Empezá tu racha hoy</string>
+    <string name="today_title">Hoy</string>
+    <string name="today_reps_label">Repeticiones</string>
+    <string name="today_sets_label">Series</string>
+    <string name="today_goal_label">De la meta</string>
+    <string name="daily_goal_progress">%1$s de %2$s reps</string>
+    <string name="goal_progress_desc">Progreso de la meta diaria: %1$s</string>
+    <string name="motivation_start">Tu meta de hoy: %1$s. ¡Arrancá con una serie!</string>
+    <string name="motivation_done">¡Meta cumplida! Excelente trabajo.</string>
+    <string name="section_exercises">Tus ejercicios</string>
+    <string name="exercise_card_stats">Hoy: %1$s · Récord: %2$s</string>
+    <string name="action_view_guide">Ver guía</string>
+    <string name="action_view_history">Ver historial</string>
+    <string name="action_log_set">Registrar serie</string>
+    <string name="todays_sets_format">Series de hoy (%1$d)</string>
+    <string name="today_empty">Todavía no registraste series hoy. ¡Arrancá con la primera!</string>
+    <string name="today_set_row">Serie %1$d · %2$s</string>
+    <string name="pr_title">Récords personales</string>
+    <string name="pr_pushups_label">Mejor serie de flexiones</string>
+    <string name="pr_pullups_label">Mejor serie de dominadas</string>
+    <string name="pr_total_label">Total histórico</string>
+    <string name="pr_total_sets">en %1$s</string>
+    <string name="local_data_note">Tus series se guardan en este dispositivo y siguen ahí aunque cierres la app.</string>
+
+    <!-- Common -->
+    <string name="action_back">Volver</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_discard">Descartar</string>
+    <string name="action_keep_editing">Seguir editando</string>
+    <string name="action_save_anyway">Guardar igual</string>
+    <string name="action_fix">Corregir</string>
+    <string name="day_today">Hoy</string>
+    <string name="day_yesterday">Ayer</string>
+
+    <!-- Log workout -->
+    <string name="log_title_new">Registrar serie</string>
+    <string name="log_title_edit">Editar serie</string>
+    <string name="log_question_exercise">¿Qué ejercicio hiciste?</string>
+    <string name="log_card_record">Récord: %1$s</string>
+    <string name="log_card_record_none">Sin récord aún</string>
+    <string name="log_reps_title">¿Cuántas repeticiones?</string>
+    <string name="log_reps_hint">Repeticiones</string>
+    <string name="log_reps_helper">Entre %1$d y %2$d</string>
+    <string name="log_quick_picks">Atajos</string>
+    <string name="log_record_first">Primera serie de este ejercicio: será tu récord.</string>
+    <string name="log_record_current">Tu mejor serie: %1$s. ¡A superarla!</string>
+    <string name="log_record_beaten">¡Esto supera tu récord de %1$s!</string>
+    <string name="log_save_generic">Guardar serie</string>
+    <string name="log_save_format">Guardar %1$s</string>
+    <string name="log_save_changes">Guardar cambios</string>
+    <string name="log_delete">Eliminar serie</string>
+    <string name="log_edit_info">Registrada: %1$s. Al editar se conserva la fecha original.</string>
+    <string name="error_reps_empty">Ingresá cuántas repeticiones hiciste.</string>
+    <string name="error_reps_range">Ingresá un número entre %1$d y %2$d.</string>
+    <string name="error_set_not_found">Esa serie ya no existe.</string>
+    <string name="confirm_unusual_title">¿Confirmás el número?</string>
+    <string name="confirm_unusual_message">Hacer %1$s en una sola serie es muy poco habitual. ¿Lo guardamos igual?</string>
+    <string name="confirm_delete_title">¿Eliminar esta serie?</string>
+    <string name="confirm_delete_message">%1$s · %2$s. Vas a poder deshacerlo justo después.</string>
+    <string name="discard_title">¿Descartar los cambios?</string>
+    <string name="discard_message">La serie va a quedar como estaba.</string>
+
+    <!-- History -->
+    <string name="action_log">Registrar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="history_title">Historial</string>
+    <string name="history_filter_all">Todos</string>
+    <string name="history_total_summary">Total: %1$s · %2$s</string>
+    <string name="history_edit_desc">Editar %1$s de las %2$s</string>
+    <string name="history_delete_desc">Eliminar %1$s de las %2$s</string>
+    <string name="history_empty_title">Todavía no registraste series</string>
+    <string name="history_empty_message">Cuando registres una serie la vas a ver acá, agrupada por día.</string>
+    <string name="history_empty_filtered_title">Sin series de este ejercicio</string>
+    <string name="history_empty_filtered_message">Probá con otro filtro o registrá una serie nueva.</string>
+    <string name="history_log_first">Registrar una serie</string>
+    <string name="feedback_set_created">Serie guardada: %1$s</string>
+    <string name="feedback_new_record">¡Nuevo récord personal! %1$s</string>
+    <string name="feedback_set_updated">Serie actualizada: %1$s</string>
+    <string name="feedback_set_deleted">Serie eliminada: %1$s</string>
+
+    <!-- Exercise guide -->
+    <string name="guide_illustration_desc">Ilustración de una persona haciendo el ejercicio</string>
+    <string name="guide_section_stats">Tus números</string>
+    <string name="guide_stat_record">Récord (reps)</string>
+    <string name="guide_stat_total">Reps totales</string>
+    <string name="guide_stat_sets">Series</string>
+    <string name="guide_history_button">Ver mi historial de este ejercicio</string>
+    <string name="guide_section_muscles">Músculos que trabaja</string>
+    <string name="guide_section_steps">Técnica paso a paso</string>
+    <string name="guide_section_mistakes">Errores comunes</string>
+    <string name="guide_section_progressions">Progresiones</string>
+    <string name="guide_progressions_hint">Empezá por el nivel en el que puedas hacer 3 series de 8 a 12 repeticiones con buena técnica.</string>
+    <string name="guide_safety">Si sentís dolor en las articulaciones, frená. Ante lesiones previas, consultá a un profesional de la salud.</string>
+    <string name="guide_log_button">Registrar una serie</string>
+    <string name="error_exercise_not_found">No se encontró el ejercicio solicitado.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_hint">«Predeterminado del sistema» usa el idioma del dispositivo.</string>
+    <string name="language_system">Predeterminado del sistema</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Según el sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="settings_goal">Meta diaria</string>
+    <string name="settings_goal_hint">Repeticiones que querés sumar cada día entre flexiones y dominadas.</string>
+    <string name="goal_decrease_desc">Bajar la meta diaria</string>
+    <string name="goal_increase_desc">Subir la meta diaria</string>
+    <string name="settings_data">Tus datos</string>
+    <string name="settings_data_hint">Las series se guardan en una base de datos local (SQLite) en este dispositivo, con fecha y hora, para calcular tus totales y récords.</string>
+    <string name="settings_credits">Créditos</string>
+    <string name="settings_credits_text">Íconos: Material Icons de Google (licencia Apache 2.0). Ilustraciones y logo: creados para AlberTUP.</string>
+
+    <!-- Online content (Wikipedia / Wikimedia Commons) -->
+    <string name="wiki_language">es</string>
+    <string name="wiki_title_push_up">Flexión de codos</string>
+    <string name="wiki_title_pull_up">Dominada</string>
+    <string name="online_title">Desde Wikipedia</string>
+    <string name="online_loading">Cargando información en línea…</string>
+    <string name="online_empty">No encontramos información en línea para este ejercicio.</string>
+    <string name="online_error_offline">Sin conexión. Revisá tu red y volvé a intentar.</string>
+    <string name="online_error_rate_limited">Wikipedia recibió demasiadas solicitudes. Probá de nuevo en un rato.</string>
+    <string name="online_error_server">No pudimos cargar la información en línea. Probá de nuevo.</string>
+    <string name="online_cached_note">Mostrando la copia guardada el %1$s.</string>
+    <string name="online_text_credit">Texto: «%1$s», colaboradores de Wikipedia, CC BY-SA 4.0 (extracto).</string>
+    <string name="online_photo_credit">Foto: %1$s · %2$s, vía Wikimedia Commons.</string>
+    <string name="online_photo_credit_unknown">Foto vía Wikimedia Commons (ver autor y licencia).</string>
+    <string name="online_photo_desc">Foto del ejercicio publicada en Wikimedia Commons</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_read_article">Leer el artículo completo</string>
+    <string name="action_photo_license">Ver autor y licencia de la foto</string>
+    <string name="error_no_browser">No hay una app para abrir enlaces.</string>
+
+    <!-- Account and cloud sync (Firebase) -->
+    <string name="settings_account">Cuenta y sincronización</string>
+    <string name="settings_account_not_configured">Firebase no está configurado en esta compilación.</string>
+    <string name="settings_account_signed_out">Sin sesión iniciada.</string>
+    <string name="settings_account_signed_in">Sesión iniciada: %1$s</string>
+    <string name="action_manage_account">Gestionar cuenta</string>
+    <string name="account_title">Cuenta y nube</string>
+    <string name="account_intro">Iniciá sesión o creá una cuenta para sincronizar tus series y tu meta diaria con Firebase.</string>
+    <string name="account_not_configured_title">Falta configurar Firebase</string>
+    <string name="account_not_configured_message">Para usar la cuenta y la sincronización, agregá el archivo google-services.json del proyecto Firebase y recompilá la app. Seguí los pasos de docs/FIREBASE.md.</string>
+    <string name="account_email_hint">Email</string>
+    <string name="account_password_hint">Contraseña</string>
+    <string name="account_sign_in">Iniciar sesión</string>
+    <string name="account_create">Crear cuenta</string>
+    <string name="account_signed_in_as">Sesión iniciada: %1$s</string>
+    <string name="account_sign_out">Cerrar sesión</string>
+    <string name="account_privacy_note">Tu cuenta guarda tu meta y tus series en Firestore. Las series registradas sin sesión quedan en el dispositivo hasta que decidas importarlas.</string>
+    <string name="account_error_email">Ingresá un email válido.</string>
+    <string name="account_error_password_length">La contraseña debe tener al menos %1$d caracteres.</string>
+    <string name="account_error_credentials">Email o contraseña incorrectos.</string>
+    <string name="account_error_email_in_use">Ya existe una cuenta con ese email. Iniciá sesión.</string>
+    <string name="account_error_weak_password">La contraseña es demasiado débil. Probá con una más larga.</string>
+    <string name="account_error_network">Sin conexión. Revisá tu red y volvé a intentar.</string>
+    <string name="account_error_too_many">Demasiados intentos. Esperá unos minutos.</string>
+    <string name="account_error_generic">No se pudo completar la operación. Probá de nuevo.</string>
+    <string name="account_progress_signing_in">Iniciando sesión…</string>
+    <string name="account_progress_creating">Creando la cuenta…</string>
+    <string name="account_signed_in">Iniciaste sesión.</string>
+    <string name="account_created">Cuenta creada. Iniciaste sesión.</string>
+    <string name="account_signed_out">Cerraste sesión. Ahora estás viendo el historial del dispositivo.</string>
+    <string name="account_profile_goal">Meta diaria de la cuenta: %1$s</string>
+    <string name="account_error_password_required">Ingresá tu contraseña.</string>
+    <string name="account_error_form">Revisá el email y la contraseña.</string>
+    <string name="account_import">Importar series del dispositivo</string>
+    <string name="action_import">Importar</string>
+    <string name="account_import_confirm">Vas a mover las series registradas sin sesión a esta cuenta. Si ya existe una copia en la cuenta, se conserva esa versión.</string>
+    <string name="account_import_done">Series importadas a tu cuenta. Se sincronizarán con Firestore.</string>
+    <string name="sync_in_progress">Sincronizando con Firestore…</string>
+    <string name="sync_pending">Sin confirmación de Firestore. Los cambios quedan guardados en este dispositivo hasta que se puedan sincronizar.</string>
+    <string name="sync_complete">Sincronización con Firestore al día.</string>
+    <string name="sync_failed">No se pudo sincronizar con Firestore. Volvé a intentar desde Cuenta.</string>
+    <string name="sync_denied">Firestore rechazó la sincronización. Revisá las reglas del proyecto en docs/FIREBASE.md.</string>
+    <string name="sync_retry">Reintentar sincronización</string>
+    <string name="settings_language_updated">Idioma actualizado.</string>
+    <string name="settings_theme_updated">Tema actualizado.</string>
+    <string name="settings_goal_updated">Meta diaria actualizada: %1$s.</string>
+    <string name="error_goal_storage">No se pudo guardar la meta diaria.</string>
+    <string name="error_set_storage">No se pudieron guardar los cambios de las series.</string>
+    <string name="error_account_changed">La cuenta cambió. Volvé a abrir la pantalla para continuar.</string>
+    <string name="feedback_set_undone">Cambio deshecho.</string>
+</resources>

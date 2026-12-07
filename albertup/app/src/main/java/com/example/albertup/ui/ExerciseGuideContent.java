@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 
 import com.example.albertup.R;
-import com.example.albertup.data.Exercise;
+import com.example.albertup.model.Exercise;
 
 /** Localized, bundled guide content (technique, muscles, mistakes, progressions). */
 public final class ExerciseGuideContent {

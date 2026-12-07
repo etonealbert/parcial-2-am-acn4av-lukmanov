@@ -1,4 +1,4 @@
-package com.example.albertup.ui;
+package com.example.albertup.ui.util;
 
 import android.view.View;
 

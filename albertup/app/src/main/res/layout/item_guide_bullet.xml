@@ -18,10 +18,9 @@
     <TextView
         android:id="@+id/tvBulletText"
         style="@style/Widget.AlberTUP.Text"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/spacing_medium"
-        android:layout_weight="1"
-        tools:text="Dejar caer la cadera o arquear la zona lumbar." />
+        android:layout_weight="1" />
 
 </LinearLayout>

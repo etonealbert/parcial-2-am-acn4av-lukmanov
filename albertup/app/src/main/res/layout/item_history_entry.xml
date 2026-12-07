@@ -28,7 +28,7 @@
             tools:src="@drawable/ic_pushup" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="@dimen/layout_flexible_size"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_medium"
             android:layout_weight="1"
@@ -39,15 +39,13 @@
                 style="@style/Widget.AlberTUP.Text.BodyLarge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textStyle="bold"
-                tools:text="15 flexiones" />
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvTime"
                 style="@style/Widget.AlberTUP.Text.Caption"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                tools:text="08:12" />
+                android:layout_height="wrap_content" />
 
         </LinearLayout>
 

@@ -1,7 +1,7 @@
 package com.example.albertup.domain;
 
-import com.example.albertup.data.Exercise;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.Exercise;
+import com.example.albertup.model.WorkoutSet;
 
 import java.util.Calendar;
 import java.util.Collection;

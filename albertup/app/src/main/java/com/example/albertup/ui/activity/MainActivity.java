@@ -1,4 +1,4 @@
-package com.example.albertup;
+package com.example.albertup.ui.activity;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -23,16 +23,16 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 
-import com.example.albertup.data.AppSettings;
-import com.example.albertup.data.Exercise;
+import com.example.albertup.R;
+import com.example.albertup.model.Exercise;
 import com.example.albertup.data.WorkoutRepository;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.WorkoutSet;
 import com.example.albertup.domain.LocalDay;
 import com.example.albertup.domain.WorkoutStats;
-import com.example.albertup.ui.Formats;
+import com.example.albertup.ui.util.Formats;
 import com.example.albertup.ui.LoggedSetResult;
 import com.example.albertup.ui.SetFeedback;
-import com.example.albertup.ui.SystemBars;
+import com.example.albertup.ui.util.SystemBars;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
@@ -45,8 +45,8 @@ import java.util.TimeZone;
  */
 public class MainActivity extends AppCompatActivity {
 
+    private final Runnable dataListener = this::refresh;
     private WorkoutRepository repository;
-    private AppSettings settings;
 
     private View root;
     private TextView tvDate;
@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
                         : null;
                 if (logged != null) {
                     refresh();
-                    SetFeedback.show(root, fabLog, logged, repository, this::refresh);
+                    SetFeedback.show(root, fabLog, logged, repository);
                 }
             });
 
@@ -99,7 +99,6 @@ public class MainActivity extends AppCompatActivity {
         SystemBars.applyPadding(root, false);
 
         repository = WorkoutRepository.getInstance(this);
-        settings = new AppSettings(this);
         bindViews();
         setUpNavigation();
     }
@@ -107,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        repository.addListener(dataListener);
         refresh();
         scheduleDayChangeRefresh();
         IntentFilter filter = new IntentFilter();
@@ -119,6 +119,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
+        repository.removeListener(dataListener);
         super.onPause();
         handler.removeCallbacks(dayChangeRefresh);
         unregisterReceiver(timeChangeReceiver);
@@ -204,7 +205,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void renderToday(@NonNull List<WorkoutSet> today) {
         int reps = WorkoutStats.totalReps(today);
-        int goal = settings.getDailyGoal();
+        int goal = repository.getDailyGoal();
         int percent = WorkoutStats.goalPercent(reps, goal);
         int remaining = WorkoutStats.remainingToGoal(reps, goal);
 

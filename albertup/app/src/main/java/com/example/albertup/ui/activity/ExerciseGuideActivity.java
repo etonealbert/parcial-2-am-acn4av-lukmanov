@@ -1,4 +1,4 @@
-package com.example.albertup;
+package com.example.albertup.ui.activity;
 
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -25,6 +25,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.albertup.R;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
@@ -32,17 +33,17 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 
-import com.example.albertup.data.Exercise;
+import com.example.albertup.model.Exercise;
 import com.example.albertup.data.WorkoutRepository;
 import com.example.albertup.network.ExerciseArticle;
 import com.example.albertup.network.ExerciseContentRepository;
 import com.example.albertup.network.NetworkModule;
 import com.example.albertup.network.WikiQueryResponse;
 import com.example.albertup.ui.ExerciseGuideContent;
-import com.example.albertup.ui.Formats;
+import com.example.albertup.ui.util.Formats;
 import com.example.albertup.ui.LoggedSetResult;
 import com.example.albertup.ui.SetFeedback;
-import com.example.albertup.ui.SystemBars;
+import com.example.albertup.ui.util.SystemBars;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -62,6 +63,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
 
     private Exercise exercise;
     private ExerciseGuideContent content;
+    private final Runnable dataListener = this::renderStats;
     private WorkoutRepository repository;
     private ExerciseContentRepository contentRepository;
     @Nullable
@@ -81,6 +83,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
     private TextView tvTextCredit;
     private TextView tvPhotoCredit;
     private TextView tvOnlineError;
+    private Button btnRetry;
     private Button btnOpenArticle;
     private Button btnOpenPhotoLicense;
 
@@ -91,7 +94,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
                         : null;
                 if (logged != null) {
                     renderStats();
-                    SetFeedback.show(root, bottomBar, logged, repository, this::renderStats);
+                    SetFeedback.show(root, bottomBar, logged, repository);
                 }
             });
 
@@ -108,7 +111,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
         exercise = Exercise.fromId(exerciseId);
         if (exercise == null) {
             Log.w(TAG, "Missing or unknown exercise id: " + exerciseId);
-            Toast.makeText(this, R.string.error_exercise_not_found, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.error_exercise_not_found, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -141,7 +144,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
 
         contentRepository = new ExerciseContentRepository(this);
         bindOnlineViews();
-        findViewById(R.id.btnRetry).setOnClickListener(v -> loadOnlineContent());
+        btnRetry.setOnClickListener(v -> loadOnlineContent());
         loadOnlineContent();
     }
 
@@ -156,7 +159,18 @@ public class ExerciseGuideActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        renderStats();
+        if (repository != null) {
+            repository.addListener(dataListener);
+            renderStats();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (repository != null) {
+            repository.removeListener(dataListener);
+        }
+        super.onPause();
     }
 
     private void bindContent(@NonNull ExerciseGuideContent content) {
@@ -209,6 +223,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
         tvTextCredit = findViewById(R.id.tvTextCredit);
         tvPhotoCredit = findViewById(R.id.tvPhotoCredit);
         tvOnlineError = findViewById(R.id.tvOnlineError);
+        btnRetry = findViewById(R.id.btnRetry);
         btnOpenArticle = findViewById(R.id.btnOpenArticle);
         btnOpenPhotoLicense = findViewById(R.id.btnOpenPhotoLicense);
     }
@@ -222,8 +237,9 @@ public class ExerciseGuideActivity extends AppCompatActivity {
         String title = getString(content.wikiTitleRes);
         String imageFile = getString(content.wikiImageFileRes);
         ExerciseArticle cached = contentRepository.getCached(language, title);
+        btnRetry.setVisibility(View.GONE);
         if (cached != null) {
-            showArticle(cached, false);
+            showArticle(cached, true);
         } else {
             showOnlineLoading();
         }
@@ -241,13 +257,15 @@ public class ExerciseGuideActivity extends AppCompatActivity {
                     public void onEmpty() {
                         if (cached == null) {
                             showOnlineError(R.string.online_empty);
+                        } else {
+                            btnRetry.setVisibility(View.VISIBLE);
                         }
                     }
 
                     @Override
                     public void onFailed(@NonNull ExerciseContentRepository.Failure failure) {
                         if (cached != null) {
-                            showArticle(cached, true);
+                            btnRetry.setVisibility(View.VISIBLE);
                         } else {
                             showOnlineError(errorMessage(failure));
                         }
@@ -279,6 +297,8 @@ public class ExerciseGuideActivity extends AppCompatActivity {
         onlineLoading.setVisibility(View.GONE);
         onlineContent.setVisibility(View.GONE);
         onlineError.setVisibility(View.VISIBLE);
+        btnRetry.setVisibility(View.VISIBLE);
+        Glide.with(this).clear(ivOnlinePhoto);
         ivOnlinePhoto.setVisibility(View.GONE);
         tvOnlineError.setText(message);
     }
@@ -316,6 +336,7 @@ public class ExerciseGuideActivity extends AppCompatActivity {
             return;
         }
         ivOnlinePhoto.setVisibility(View.VISIBLE);
+        ivOnlinePhoto.setContentDescription(getString(R.string.guide_illustration_desc));
         Glide.with(this)
                 .load(NetworkModule.imageUrl(imageUrl))
                 .placeholder(exercise.getIllustrationRes())

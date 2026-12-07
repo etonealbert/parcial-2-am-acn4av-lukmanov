@@ -1,4 +1,4 @@
-package com.example.albertup.ui;
+package com.example.albertup.ui.util;
 
 import android.content.Context;
 import android.text.format.DateFormat;
@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.core.os.ConfigurationCompat;
 
 import com.example.albertup.R;
-import com.example.albertup.data.Exercise;
+import com.example.albertup.model.Exercise;
 import com.example.albertup.domain.LocalDay;
 
 import java.text.NumberFormat;

@@ -27,19 +27,17 @@
         <TextView
             android:id="@+id/tvSetTitle"
             style="@style/Widget.AlberTUP.Text"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/layout_flexible_size"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_medium"
-            android:layout_weight="1"
-            tools:text="Serie 1 · 15 flexiones" />
+            android:layout_weight="1" />
 
         <TextView
             android:id="@+id/tvSetTime"
             style="@style/Widget.AlberTUP.Text.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/spacing_small"
-            tools:text="08:12" />
+            android:layout_marginStart="@dimen/spacing_small" />
 
         <ImageView
             android:layout_width="@dimen/icon_size_small"

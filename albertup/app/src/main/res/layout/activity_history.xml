@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".HistoryActivity">
+    tools:context=".ui.activity.HistoryActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         style="@style/Widget.AlberTUP.Toolbar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="?attr/actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,7 +22,7 @@
 
     <HorizontalScrollView
         android:id="@+id/filterScroll"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="wrap_content"
         android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
@@ -69,7 +69,7 @@
     <TextView
         android:id="@+id/tvSummary"
         style="@style/Widget.AlberTUP.Text.Caption"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginEnd="@dimen/screen_padding"
@@ -77,13 +77,12 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/filterScroll"
-        app:layout_constraintWidth_max="@dimen/content_max_width"
-        tools:text="Total: 12 series · 240 reps" />
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
+        android:layout_height="@dimen/layout_flexible_size"
         android:clipToPadding="false"
         android:paddingStart="@dimen/screen_padding"
         android:paddingEnd="@dimen/screen_padding"
@@ -98,8 +97,8 @@
 
     <ScrollView
         android:id="@+id/emptyState"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
+        android:layout_height="@dimen/layout_flexible_size"
         android:fillViewport="true"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"

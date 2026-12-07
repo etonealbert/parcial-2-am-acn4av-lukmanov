@@ -1,28 +1,34 @@
 rules_version = '2';
 
-// AlberTUP: each user can only read and write their own documents.
-// Paste these rules in Firebase console > Firestore Database > Rules and publish them.
 service cloud.firestore {
   match /databases/{database}/documents {
-
     function isOwner(userId) {
       return request.auth != null && request.auth.uid == userId;
     }
 
-    // Backup summary: lastBackupAt, setCount.
-    match /users/{userId} {
-      allow read, write: if isOwner(userId);
+    function validProfile(data) {
+      // Accept the summary fields from the previous manual-backup release during migration.
+      return data.keys().hasOnly(['dailyGoal', 'lastBackupAt', 'setCount'])
+        && data.dailyGoal is int && data.dailyGoal >= 10 && data.dailyGoal <= 1000
+        && (!('lastBackupAt' in data) || data.lastBackupAt is timestamp)
+        && (!('setCount' in data) || (data.setCount is int && data.setCount >= 0));
+    }
 
-      // One document per logged set; the document id is the set UUID.
+    function validSet(data) {
+      return data.keys().hasOnly(['exerciseId', 'reps', 'performedAt', 'updatedAt', 'backedUpAt'])
+        && data.exerciseId in ['push_up', 'pull_up']
+        && data.reps is int && data.reps >= 1 && data.reps <= 200
+        && data.performedAt is timestamp && data.updatedAt is timestamp
+        && (!('backedUpAt' in data) || data.backedUpAt is timestamp);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validProfile(request.resource.data);
+
       match /sets/{setId} {
         allow read, delete: if isOwner(userId);
-        allow create, update: if isOwner(userId)
-          && request.resource.data.exerciseId in ['push_up', 'pull_up']
-          && request.resource.data.reps is int
-          && request.resource.data.reps >= 1
-          && request.resource.data.reps <= 200
-          && request.resource.data.performedAt is timestamp
-          && request.resource.data.updatedAt is timestamp;
+        allow create, update: if isOwner(userId) && validSet(request.resource.data);
       }
     }
   }

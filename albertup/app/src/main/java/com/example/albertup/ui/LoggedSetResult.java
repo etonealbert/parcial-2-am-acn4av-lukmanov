@@ -6,8 +6,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.albertup.data.Exercise;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.Exercise;
+import com.example.albertup.model.WorkoutSet;
 import com.example.albertup.domain.RepsPolicy;
 
 /**
@@ -18,6 +18,7 @@ public final class LoggedSetResult {
 
     public static final String EXTRA_RESULT = "com.example.albertup.extra.LOGGED_SET_RESULT";
 
+    private static final String KEY_OWNER = "owner";
     private static final String KEY_ACTION = "action";
     private static final String KEY_SET_ID = "set_id";
     private static final String KEY_UUID = "uuid";
@@ -32,11 +33,14 @@ public final class LoggedSetResult {
     private final Action action;
     private final WorkoutSet set;
     private final boolean newRecord;
+    private final String owner;
 
-    public LoggedSetResult(@NonNull Action action, @NonNull WorkoutSet set, boolean newRecord) {
+    public LoggedSetResult(@NonNull Action action, @NonNull WorkoutSet set, boolean newRecord,
+                           @NonNull String owner) {
         this.action = action;
         this.set = set;
         this.newRecord = newRecord;
+        this.owner = owner;
     }
 
     @NonNull
@@ -54,9 +58,15 @@ public final class LoggedSetResult {
     }
 
     @NonNull
+    public String getOwner() {
+        return owner;
+    }
+
+    @NonNull
     public Intent toIntent() {
         Bundle bundle = new Bundle();
         bundle.putString(KEY_ACTION, action.name());
+        bundle.putString(KEY_OWNER, owner);
         bundle.putLong(KEY_SET_ID, set.getId());
         bundle.putString(KEY_UUID, set.getUuid());
         bundle.putString(KEY_EXERCISE_ID, set.getExercise().getId());
@@ -77,15 +87,16 @@ public final class LoggedSetResult {
         Action action = parseAction(bundle.getString(KEY_ACTION));
         Exercise exercise = Exercise.fromId(bundle.getString(KEY_EXERCISE_ID));
         String uuid = bundle.getString(KEY_UUID);
+        String owner = bundle.getString(KEY_OWNER);
         long id = bundle.getLong(KEY_SET_ID, -1L);
         int reps = bundle.getInt(KEY_REPS, 0);
-        if (action == null || exercise == null || uuid == null || id <= 0
+        if (action == null || exercise == null || uuid == null || owner == null || id <= 0
                 || !RepsPolicy.isValid(reps)) {
             return null;
         }
         WorkoutSet set = new WorkoutSet(id, uuid, exercise, reps,
                 bundle.getLong(KEY_PERFORMED_AT), bundle.getLong(KEY_UPDATED_AT));
-        return new LoggedSetResult(action, set, bundle.getBoolean(KEY_NEW_RECORD, false));
+        return new LoggedSetResult(action, set, bundle.getBoolean(KEY_NEW_RECORD, false), owner);
     }
 
     @Nullable

@@ -15,16 +15,14 @@
         android:gravity="center"
         android:minWidth="@dimen/step_number_size"
         android:minHeight="@dimen/step_number_size"
-        android:textStyle="bold"
-        tools:text="1" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvStepText"
         style="@style/Widget.AlberTUP.Text"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/spacing_medium"
-        android:layout_weight="1"
-        tools:text="Apoyá las manos en el suelo, un poco más abiertas que el ancho de los hombros." />
+        android:layout_weight="1" />
 
 </LinearLayout>

@@ -1,193 +1,204 @@
-<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+<resources>
     <string name="app_name" translatable="false">AlberTUP</string>
     <string name="title_albertup" translatable="false">AlberTUP</string>
-    <string name="pushups">Flexiones</string>
-    <string name="pullups">Dominadas</string>
-    <string name="decrease_desc">Restar una repetición</string>
-    <string name="increase_desc">Sumar una repetición</string>
     <string name="pr_empty" translatable="false">—</string>
-
-    <!-- Dashboard -->
-    <string name="desc_logo">Logo de AlberTUP</string>
-    <string name="streak_none">Empezá tu racha hoy</string>
-    <string name="today_title">Hoy</string>
-    <string name="today_reps_label">Repeticiones</string>
-    <string name="today_sets_label">Series</string>
-    <string name="today_goal_label">De la meta</string>
-    <string name="daily_goal_progress">%1$s de %2$s reps</string>
-    <string name="goal_progress_desc">Progreso de la meta diaria: %1$s</string>
-    <string name="motivation_start">Tu meta de hoy: %1$s. ¡Arrancá con una serie!</string>
-    <string name="motivation_done">¡Meta cumplida! Excelente trabajo.</string>
-    <string name="section_exercises">Tus ejercicios</string>
-    <string name="exercise_card_stats">Hoy: %1$s · Récord: %2$s</string>
-    <string name="action_view_guide">Ver guía</string>
-    <string name="action_view_history">Ver historial</string>
-    <string name="action_log_set">Registrar serie</string>
-    <string name="todays_sets_format">Series de hoy (%1$d)</string>
-    <string name="today_empty">Todavía no registraste series hoy. ¡Arrancá con la primera!</string>
-    <string name="today_set_row">Serie %1$d · %2$s</string>
-    <string name="pr_title">Récords personales</string>
-    <string name="pr_pushups_label">Mejor serie de flexiones</string>
-    <string name="pr_pullups_label">Mejor serie de dominadas</string>
-    <string name="pr_total_label">Total histórico</string>
-    <string name="pr_total_sets">en %1$s</string>
-    <string name="local_data_note">Tus series se guardan en este dispositivo y siguen ahí aunque cierres la app.</string>
-
-    <!-- Common -->
-    <string name="action_back">Volver</string>
-    <string name="action_cancel">Cancelar</string>
-    <string name="action_delete">Eliminar</string>
-    <string name="action_discard">Descartar</string>
-    <string name="action_keep_editing">Seguir editando</string>
-    <string name="action_save_anyway">Guardar igual</string>
-    <string name="action_fix">Corregir</string>
     <string name="format_date_time" translatable="false">%1$s · %2$s</string>
-    <string name="day_today">Hoy</string>
-    <string name="day_yesterday">Ayer</string>
-
-    <!-- Log workout -->
-    <string name="log_title_new">Registrar serie</string>
-    <string name="log_title_edit">Editar serie</string>
-    <string name="log_question_exercise">¿Qué ejercicio hiciste?</string>
-    <string name="log_card_record">Récord: %1$s</string>
-    <string name="log_card_record_none">Sin récord aún</string>
-    <string name="log_reps_title">¿Cuántas repeticiones?</string>
-    <string name="log_reps_hint">Repeticiones</string>
-    <string name="log_reps_helper">Entre %1$d y %2$d</string>
-    <string name="log_quick_picks">Atajos</string>
-    <string name="log_record_first">Primera serie de este ejercicio: será tu récord.</string>
-    <string name="log_record_current">Tu mejor serie: %1$s. ¡A superarla!</string>
-    <string name="log_record_beaten">¡Esto supera tu récord de %1$s!</string>
-    <string name="log_save_generic">Guardar serie</string>
-    <string name="log_save_format">Guardar %1$s</string>
-    <string name="log_save_changes">Guardar cambios</string>
-    <string name="log_delete">Eliminar serie</string>
-    <string name="log_edit_info">Registrada: %1$s. Al editar se conserva la fecha original.</string>
-    <string name="error_reps_empty">Ingresá cuántas repeticiones hiciste.</string>
-    <string name="error_reps_range">Ingresá un número entre %1$d y %2$d.</string>
-    <string name="error_set_not_found">Esa serie ya no existe.</string>
-    <string name="confirm_unusual_title">¿Confirmás el número?</string>
-    <string name="confirm_unusual_message">Hacer %1$s en una sola serie es muy poco habitual. ¿Lo guardamos igual?</string>
-    <string name="confirm_delete_title">¿Eliminar esta serie?</string>
-    <string name="confirm_delete_message">%1$s · %2$s. Vas a poder deshacerlo justo después.</string>
-    <string name="discard_title">¿Descartar los cambios?</string>
-    <string name="discard_message">La serie va a quedar como estaba.</string>
-
-    <!-- History -->
     <string name="format_pair" translatable="false">%1$s · %2$s</string>
-    <string name="action_log">Registrar</string>
-    <string name="action_edit">Editar</string>
-    <string name="action_undo">Deshacer</string>
-    <string name="history_title">Historial</string>
-    <string name="history_filter_all">Todos</string>
-    <string name="history_total_summary">Total: %1$s · %2$s</string>
-    <string name="history_edit_desc">Editar %1$s de las %2$s</string>
-    <string name="history_delete_desc">Eliminar %1$s de las %2$s</string>
-    <string name="history_empty_title">Todavía no registraste series</string>
-    <string name="history_empty_message">Cuando registres una serie la vas a ver acá, agrupada por día.</string>
-    <string name="history_empty_filtered_title">Sin series de este ejercicio</string>
-    <string name="history_empty_filtered_message">Probá con otro filtro o registrá una serie nueva.</string>
-    <string name="history_log_first">Registrar una serie</string>
-    <string name="feedback_set_created">Serie guardada: %1$s</string>
-    <string name="feedback_new_record">¡Nuevo récord personal! %1$s</string>
-    <string name="feedback_set_updated">Serie actualizada: %1$s</string>
-    <string name="feedback_set_deleted">Serie eliminada: %1$s</string>
-
-    <!-- Exercise guide -->
-    <string name="guide_illustration_desc">Ilustración de una persona haciendo el ejercicio</string>
-    <string name="guide_section_stats">Tus números</string>
-    <string name="guide_stat_record">Récord (reps)</string>
-    <string name="guide_stat_total">Reps totales</string>
-    <string name="guide_stat_sets">Series</string>
-    <string name="guide_history_button">Ver mi historial de este ejercicio</string>
-    <string name="guide_section_muscles">Músculos que trabaja</string>
-    <string name="guide_section_steps">Técnica paso a paso</string>
-    <string name="guide_section_mistakes">Errores comunes</string>
-    <string name="guide_section_progressions">Progresiones</string>
-    <string name="guide_progressions_hint">Empezá por el nivel en el que puedas hacer 3 series de 8 a 12 repeticiones con buena técnica.</string>
-    <string name="guide_safety">Si sentís dolor en las articulaciones, frená. Ante lesiones previas, consultá a un profesional de la salud.</string>
-    <string name="guide_log_button">Registrar una serie</string>
-    <string name="error_exercise_not_found">No se encontró el ejercicio solicitado.</string>
-
-    <!-- Settings -->
-    <string name="settings_title">Ajustes</string>
-    <string name="settings_language">Idioma</string>
-    <string name="settings_language_hint">«Predeterminado del sistema» usa el idioma del dispositivo.</string>
-    <string name="language_system">Predeterminado del sistema</string>
     <string name="language_es" translatable="false">Español</string>
     <string name="language_en" translatable="false">English</string>
-    <string name="settings_theme">Tema</string>
-    <string name="theme_system">Según el sistema</string>
-    <string name="theme_light">Claro</string>
-    <string name="theme_dark">Oscuro</string>
-    <string name="settings_goal">Meta diaria</string>
-    <string name="settings_goal_hint">Repeticiones que querés sumar cada día entre flexiones y dominadas.</string>
-    <string name="goal_decrease_desc">Bajar la meta diaria</string>
-    <string name="goal_increase_desc">Subir la meta diaria</string>
-    <string name="settings_data">Tus datos</string>
-    <string name="settings_data_hint">Las series se guardan en una base de datos local (SQLite) en este dispositivo, con fecha y hora, para calcular tus totales y récords.</string>
-    <string name="settings_credits">Créditos</string>
-    <string name="settings_credits_text">Íconos: Material Icons de Google (licencia Apache 2.0). Ilustraciones y logo: creados para AlberTUP.</string>
-
-    <!-- Online content (Wikipedia / Wikimedia Commons) -->
-    <string name="wiki_language">es</string>
-    <string name="wiki_title_push_up">Flexión de codos</string>
-    <string name="wiki_title_pull_up">Dominada</string>
     <string name="wiki_file_push_up" translatable="false">File:Push-up session.jpg</string>
     <string name="wiki_file_pull_up" translatable="false">File:Marine Pull-ups.jpg</string>
-    <string name="online_title">Desde Wikipedia</string>
-    <string name="online_loading">Cargando información en línea…</string>
-    <string name="online_empty">No encontramos información en línea para este ejercicio.</string>
-    <string name="online_error_offline">Sin conexión. Revisá tu red y volvé a intentar.</string>
-    <string name="online_error_rate_limited">Wikipedia recibió demasiadas solicitudes. Probá de nuevo en un rato.</string>
-    <string name="online_error_server">No pudimos cargar la información en línea. Probá de nuevo.</string>
-    <string name="online_cached_note">Sin conexión: mostrando la copia guardada el %1$s.</string>
-    <string name="online_text_credit">Texto: «%1$s», colaboradores de Wikipedia, CC BY-SA 4.0 (extracto).</string>
-    <string name="online_photo_credit">Foto: %1$s · %2$s, vía Wikimedia Commons.</string>
-    <string name="online_photo_credit_unknown">Foto vía Wikimedia Commons (ver autor y licencia).</string>
-    <string name="online_photo_desc">Foto del ejercicio publicada en Wikimedia Commons</string>
-    <string name="action_retry">Reintentar</string>
-    <string name="action_read_article">Leer el artículo completo</string>
-    <string name="action_photo_license">Ver autor y licencia de la foto</string>
-    <string name="error_no_browser">No hay una app para abrir enlaces.</string>
+    <string name="pushups">Push-ups</string>
+    <string name="pullups">Pull-ups</string>
+    <string name="decrease_desc">Remove one rep</string>
+    <string name="increase_desc">Add one rep</string>
 
-    <!-- Account and cloud backup (Firebase) -->
-    <string name="settings_account">Cuenta y respaldo en la nube</string>
-    <string name="settings_account_not_configured">Firebase no está configurado en esta compilación.</string>
-    <string name="settings_account_signed_out">Sin sesión iniciada.</string>
-    <string name="settings_account_signed_in">Sesión iniciada: %1$s</string>
-    <string name="action_manage_account">Gestionar cuenta</string>
-    <string name="account_title">Cuenta y nube</string>
-    <string name="account_intro">Opcional: creá una cuenta para respaldar tus series en la nube con Firebase. La app funciona igual sin cuenta.</string>
-    <string name="account_not_configured_title">Firebase todavía no está configurado</string>
-    <string name="account_not_configured_message">Esta compilación no incluye el archivo google-services.json, así que el inicio de sesión y el respaldo están desactivados. Los pasos para activarlo están en docs/FIREBASE.md del repositorio.</string>
+    <!-- Dashboard -->
+    <string name="desc_logo">AlberTUP logo</string>
+    <string name="streak_none">Start your streak today</string>
+    <string name="today_title">Today</string>
+    <string name="today_reps_label">Reps</string>
+    <string name="today_sets_label">Sets</string>
+    <string name="today_goal_label">Of goal</string>
+    <string name="daily_goal_progress">%1$s of %2$s reps</string>
+    <string name="goal_progress_desc">Daily goal progress: %1$s</string>
+    <string name="motivation_start">Today\'s goal: %1$s. Start with a set!</string>
+    <string name="motivation_done">Goal reached! Amazing work.</string>
+    <string name="section_exercises">Your exercises</string>
+    <string name="exercise_card_stats">Today: %1$s · Record: %2$s</string>
+    <string name="action_view_guide">View guide</string>
+    <string name="action_view_history">View history</string>
+    <string name="action_log_set">Log set</string>
+    <string name="todays_sets_format">Today\'s sets (%1$d)</string>
+    <string name="today_empty">No sets logged today yet. Start with the first one!</string>
+    <string name="today_set_row">Set %1$d · %2$s</string>
+    <string name="pr_title">Personal records</string>
+    <string name="pr_pushups_label">Best push-up set</string>
+    <string name="pr_pullups_label">Best pull-up set</string>
+    <string name="pr_total_label">All-time total</string>
+    <string name="pr_total_sets">across %1$s</string>
+    <string name="local_data_note">Your sets are stored on this device and stay there even if you close the app.</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
+    <string name="action_save_anyway">Save anyway</string>
+    <string name="action_fix">Fix it</string>
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+
+    <!-- Log workout -->
+    <string name="log_title_new">Log a set</string>
+    <string name="log_title_edit">Edit set</string>
+    <string name="log_question_exercise">Which exercise did you do?</string>
+    <string name="log_card_record">Record: %1$s</string>
+    <string name="log_card_record_none">No record yet</string>
+    <string name="log_reps_title">How many reps?</string>
+    <string name="log_reps_hint">Reps</string>
+    <string name="log_reps_helper">Between %1$d and %2$d</string>
+    <string name="log_quick_picks">Quick picks</string>
+    <string name="log_record_first">First set of this exercise: it will be your record.</string>
+    <string name="log_record_current">Your best set: %1$s. Go beat it!</string>
+    <string name="log_record_beaten">This beats your record of %1$s!</string>
+    <string name="log_save_generic">Save set</string>
+    <string name="log_save_format">Save %1$s</string>
+    <string name="log_save_changes">Save changes</string>
+    <string name="log_delete">Delete set</string>
+    <string name="log_edit_info">Logged: %1$s. Editing keeps the original date.</string>
+    <string name="error_reps_empty">Enter how many reps you did.</string>
+    <string name="error_reps_range">Enter a number between %1$d and %2$d.</string>
+    <string name="error_set_not_found">That set no longer exists.</string>
+    <string name="confirm_unusual_title">Confirm the number?</string>
+    <string name="confirm_unusual_message">Doing %1$s in a single set is unusual. Save it anyway?</string>
+    <string name="confirm_delete_title">Delete this set?</string>
+    <string name="confirm_delete_message">%1$s · %2$s. You can undo it right after.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">The set will stay as it was.</string>
+
+    <!-- History -->
+    <string name="action_log">Log set</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_undo">Undo</string>
+    <string name="history_title">History</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_total_summary">Total: %1$s · %2$s</string>
+    <string name="history_edit_desc">Edit %1$s at %2$s</string>
+    <string name="history_delete_desc">Delete %1$s at %2$s</string>
+    <string name="history_empty_title">No sets logged yet</string>
+    <string name="history_empty_message">Once you log a set you\'ll see it here, grouped by day.</string>
+    <string name="history_empty_filtered_title">No sets for this exercise</string>
+    <string name="history_empty_filtered_message">Try another filter or log a new set.</string>
+    <string name="history_log_first">Log a set</string>
+    <string name="feedback_set_created">Set saved: %1$s</string>
+    <string name="feedback_new_record">New personal record! %1$s</string>
+    <string name="feedback_set_updated">Set updated: %1$s</string>
+    <string name="feedback_set_deleted">Set deleted: %1$s</string>
+
+    <!-- Exercise guide -->
+    <string name="guide_illustration_desc">Illustration of a person doing the exercise</string>
+    <string name="guide_section_stats">Your numbers</string>
+    <string name="guide_stat_record">Record (reps)</string>
+    <string name="guide_stat_total">Total reps</string>
+    <string name="guide_stat_sets">Sets</string>
+    <string name="guide_history_button">See my history for this exercise</string>
+    <string name="guide_section_muscles">Muscles worked</string>
+    <string name="guide_section_steps">Step-by-step technique</string>
+    <string name="guide_section_mistakes">Common mistakes</string>
+    <string name="guide_section_progressions">Progressions</string>
+    <string name="guide_progressions_hint">Start at the level where you can do 3 sets of 8 to 12 reps with good form.</string>
+    <string name="guide_safety">Stop if you feel joint pain. If you have a previous injury, check with a health professional.</string>
+    <string name="guide_log_button">Log a set</string>
+    <string name="error_exercise_not_found">The requested exercise was not found.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_hint">“System default” follows the device language.</string>
+    <string name="language_system">System default</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_goal">Daily goal</string>
+    <string name="settings_goal_hint">Reps you want to add up every day across push-ups and pull-ups.</string>
+    <string name="goal_decrease_desc">Lower the daily goal</string>
+    <string name="goal_increase_desc">Raise the daily goal</string>
+    <string name="settings_data">Your data</string>
+    <string name="settings_data_hint">Sets are stored in a local database (SQLite) on this device, with date and time, to compute your totals and records.</string>
+    <string name="settings_credits">Credits</string>
+    <string name="settings_credits_text">Icons: Google Material Icons (Apache License 2.0). Illustrations and logo: made for AlberTUP.</string>
+
+    <!-- Online content (Wikipedia / Wikimedia Commons) -->
+    <string name="wiki_language">en</string>
+    <string name="wiki_title_push_up">Push-up</string>
+    <string name="wiki_title_pull_up">Pull-up</string>
+    <string name="online_title">From Wikipedia</string>
+    <string name="online_loading">Loading online information…</string>
+    <string name="online_empty">No online information was found for this exercise.</string>
+    <string name="online_error_offline">You\'re offline. Check your connection and try again.</string>
+    <string name="online_error_rate_limited">Wikipedia received too many requests. Try again in a while.</string>
+    <string name="online_error_server">We couldn\'t load the online information. Try again.</string>
+    <string name="online_cached_note">Showing the copy saved on %1$s.</string>
+    <string name="online_text_credit">Text: “%1$s”, Wikipedia contributors, CC BY-SA 4.0 (excerpt).</string>
+    <string name="online_photo_credit">Photo: %1$s · %2$s, via Wikimedia Commons.</string>
+    <string name="online_photo_credit_unknown">Photo via Wikimedia Commons (see author and license).</string>
+    <string name="online_photo_desc">Exercise photo published on Wikimedia Commons</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_read_article">Read the full article</string>
+    <string name="action_photo_license">See photo author and license</string>
+    <string name="error_no_browser">No app available to open links.</string>
+
+    <!-- Account and cloud sync (Firebase) -->
+    <string name="settings_account">Account and sync</string>
+    <string name="settings_account_not_configured">Firebase is not configured in this build.</string>
+    <string name="settings_account_signed_out">Not signed in.</string>
+    <string name="settings_account_signed_in">Signed in: %1$s</string>
+    <string name="action_manage_account">Manage account</string>
+    <string name="account_title">Account and cloud</string>
+    <string name="account_intro">Sign in or create an account to sync your sets and daily goal with Firebase.</string>
+    <string name="account_not_configured_title">Firebase setup required</string>
+    <string name="account_not_configured_message">To use accounts and sync, add your Firebase project’s google-services.json and rebuild the app. See docs/FIREBASE.md.</string>
     <string name="account_email_hint">Email</string>
-    <string name="account_password_hint">Contraseña</string>
-    <string name="account_sign_in">Iniciar sesión</string>
-    <string name="account_create">Crear cuenta</string>
-    <string name="account_signed_in_as">Sesión iniciada: %1$s</string>
-    <string name="account_last_backup">Último respaldo: %1$s (%2$s)</string>
-    <string name="account_no_backup">Todavía no hiciste ningún respaldo.</string>
-    <string name="account_backup">Respaldar mis series ahora</string>
-    <string name="account_sign_out">Cerrar sesión</string>
-    <string name="account_privacy_note">Solo se suben tus series (ejercicio, repeticiones y fecha) a tu espacio privado en Firestore, protegido por reglas de seguridad.</string>
-    <string name="account_error_email">Ingresá un email válido.</string>
-    <string name="account_error_password_length">La contraseña debe tener al menos %1$d caracteres.</string>
-    <string name="account_error_credentials">Email o contraseña incorrectos.</string>
-    <string name="account_error_email_in_use">Ya existe una cuenta con ese email. Iniciá sesión.</string>
-    <string name="account_error_weak_password">La contraseña es demasiado débil. Probá con una más larga.</string>
-    <string name="account_error_network">Sin conexión. Revisá tu red y volvé a intentar.</string>
-    <string name="account_error_too_many">Demasiados intentos. Esperá unos minutos.</string>
-    <string name="account_error_generic">No se pudo completar la operación. Probá de nuevo.</string>
-    <string name="account_progress_signing_in">Iniciando sesión…</string>
-    <string name="account_progress_creating">Creando la cuenta…</string>
-    <string name="account_progress_backup">Respaldando tus series…</string>
-    <string name="account_signed_in">¡Listo! Ya podés respaldar tus series.</string>
-    <string name="account_created">Cuenta creada. Ya podés respaldar tus series.</string>
-    <string name="account_signed_out">Cerraste la sesión. Tus series siguen en este dispositivo.</string>
-    <string name="account_backup_empty">Todavía no hay series para respaldar.</string>
-    <string name="account_backup_done">Respaldo completo: %1$s en la nube.</string>
-    <string name="account_backup_failed">No se pudo completar el respaldo. Probá de nuevo.</string>
-    <string name="account_backup_denied">Firestore rechazó el respaldo: revisá las reglas de seguridad (docs/FIREBASE.md).</string>
-    <string name="account_backup_pending">Sin respuesta del servidor: el respaldo quedó pendiente y se enviará cuando haya conexión.</string>
+    <string name="account_password_hint">Password</string>
+    <string name="account_sign_in">Sign in</string>
+    <string name="account_create">Create account</string>
+    <string name="account_signed_in_as">Signed in: %1$s</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_privacy_note">Your account stores your daily goal and sets in Firestore. Sets logged while signed out stay on this device until you import them.</string>
+    <string name="account_error_email">Enter a valid email.</string>
+    <string name="account_error_password_length">The password must have at least %1$d characters.</string>
+    <string name="account_error_credentials">Wrong email or password.</string>
+    <string name="account_error_email_in_use">An account with that email already exists. Sign in instead.</string>
+    <string name="account_error_weak_password">The password is too weak. Try a longer one.</string>
+    <string name="account_error_network">You\'re offline. Check your connection and try again.</string>
+    <string name="account_error_too_many">Too many attempts. Wait a few minutes.</string>
+    <string name="account_error_generic">The operation could not be completed. Try again.</string>
+    <string name="account_progress_signing_in">Signing in…</string>
+    <string name="account_progress_creating">Creating the account…</string>
+    <string name="account_signed_in">Signed in.</string>
+    <string name="account_created">Account created. You’re signed in.</string>
+    <string name="account_signed_out">Signed out. You’re now viewing this device’s history.</string>
+    <string name="account_profile_goal">Account daily goal: %1$s</string>
+    <string name="account_error_password_required">Enter your password.</string>
+    <string name="account_error_form">Check your email and password.</string>
+    <string name="account_import">Import device sets</string>
+    <string name="action_import">Import</string>
+    <string name="account_import_confirm">This moves sets logged while signed out to this account. If a set is already in the account, its account version is kept.</string>
+    <string name="account_import_done">Sets imported into your account. They’ll sync to Firestore.</string>
+    <string name="sync_in_progress">Syncing with Firestore…</string>
+    <string name="sync_pending">Waiting for Firestore. Changes are saved on this device until they can sync.</string>
+    <string name="sync_complete">Firestore sync is up to date.</string>
+    <string name="sync_failed">Firestore sync failed. Try again from Account.</string>
+    <string name="sync_denied">Firestore denied sync. Check the project rules in docs/FIREBASE.md.</string>
+    <string name="sync_retry">Retry sync</string>
+    <string name="settings_language_updated">Language updated.</string>
+    <string name="settings_theme_updated">Theme updated.</string>
+    <string name="settings_goal_updated">Daily goal updated to %1$s.</string>
+    <string name="error_goal_storage">The daily goal could not be saved.</string>
+    <string name="error_set_storage">The changes to your sets could not be saved.</string>
+    <string name="error_account_changed">The account changed. Reopen the screen to continue.</string>
+    <string name="feedback_set_undone">Change undone.</string>
 </resources>

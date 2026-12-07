@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Wikipedia content and Wikimedia Commons photos in the exercise guide. -->
+    <!-- Firebase and Wikipedia/Wikimedia content. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -17,30 +17,35 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AlberTUP">
         <activity
+            android:name=".ui.activity.MainActivity"
+            android:exported="false" />
+
+        <activity-alias
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:targetActivity=".ui.activity.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
         <activity
-            android:name=".AccountActivity"
+            android:name=".ui.activity.AccountActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ExerciseGuideActivity"
+            android:name=".ui.activity.ExerciseGuideActivity"
             android:exported="false" />
         <activity
-            android:name=".HistoryActivity"
+            android:name=".ui.activity.HistoryActivity"
             android:exported="false" />
         <activity
-            android:name=".LogWorkoutActivity"
+            android:name=".ui.activity.LogWorkoutActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".SettingsActivity"
+            android:name=".ui.activity.SettingsActivity"
             android:exported="false" />
 
         <!-- Lets AppCompat persist the in-app language on API 32 and below. -->

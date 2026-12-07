@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    tools:context=".AccountActivity">
+    tools:context=".ui.activity.AccountActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         style="@style/Widget.AlberTUP.Toolbar"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
         android:layout_height="?attr/actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,8 +21,8 @@
         app:title="@string/account_title" />
 
     <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="@dimen/layout_flexible_size"
+        android:layout_height="@dimen/layout_flexible_size"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -50,7 +50,7 @@
 
                 <TextView
                     style="@style/Widget.AlberTUP.Text"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_large"
                     android:layout_weight="1"
@@ -58,7 +58,7 @@
 
             </LinearLayout>
 
-            <!-- Shown when the build has no google-services.json -->
+            <!-- Setup instructions for a clean checkout without a Firebase client. -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardNotConfigured"
                 style="@style/Widget.AlberTUP.Card.Accent"
@@ -135,6 +135,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="password"
+                        android:saveEnabled="false"
                         android:imeOptions="actionDone"
                         android:inputType="textPassword" />
 
@@ -176,24 +177,42 @@
                     android:gravity="center_vertical"
                     android:textStyle="bold"
                     app:drawableStartCompat="@drawable/ic_person"
-                    app:drawableTint="@color/accent_volt"
-                    tools:text="Sesión iniciada: albert@example.com" />
+                    app:drawableTint="@color/accent_volt" />
 
                 <TextView
-                    android:id="@+id/tvLastBackup"
+                    android:id="@+id/tvProfileGoal"
                     style="@style/Widget.AlberTUP.Text.Secondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_small"
-                    tools:text="Último respaldo: Martes, 17 de noviembre · 12:30 (64 series)" />
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvSyncStatus"
+                    style="@style/Widget.AlberTUP.Text.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:accessibilityLiveRegion="polite" />
 
                 <Button
-                    android:id="@+id/btnBackup"
-                    style="@style/Widget.AlberTUP.Button"
+                    android:id="@+id/btnRetrySync"
+                    style="@style/Widget.AlberTUP.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_large"
-                    android:text="@string/account_backup"
+                    android:text="@string/sync_retry"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_refresh" />
+
+                <Button
+                    android:id="@+id/btnImport"
+                    style="@style/Widget.AlberTUP.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_small"
+                    android:text="@string/account_import"
+                    android:visibility="gone"
                     app:icon="@drawable/ic_cloud_upload" />
 
                 <Button
@@ -226,11 +245,10 @@
                 <TextView
                     android:id="@+id/tvProgress"
                     style="@style/Widget.AlberTUP.Text.Secondary"
-                    android:layout_width="0dp"
+                    android:layout_width="@dimen/layout_flexible_size"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_medium"
-                    android:layout_weight="1"
-                    tools:text="Conectando…" />
+                    android:layout_weight="1" />
 
             </LinearLayout>
 
@@ -242,7 +260,6 @@
                 android:layout_marginTop="@dimen/spacing_large"
                 android:accessibilityLiveRegion="polite"
                 android:visibility="gone"
-                tools:text="Respaldo completo: 64 series en la nube."
                 tools:visibility="visible" />
 
             <TextView

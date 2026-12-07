@@ -1,7 +1,8 @@
-package com.example.albertup;
+package com.example.albertup.ui.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -18,14 +19,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.albertup.data.Exercise;
+import com.example.albertup.R;
+import com.example.albertup.model.Exercise;
 import com.example.albertup.data.WorkoutRepository;
-import com.example.albertup.data.WorkoutSet;
+import com.example.albertup.model.WorkoutSet;
 import com.example.albertup.domain.RepsPolicy;
 import com.example.albertup.domain.WorkoutStats;
-import com.example.albertup.ui.Formats;
+import com.example.albertup.ui.util.Formats;
 import com.example.albertup.ui.LoggedSetResult;
-import com.example.albertup.ui.SystemBars;
+import com.example.albertup.ui.util.SystemBars;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -47,10 +49,12 @@ public class LogWorkoutActivity extends AppCompatActivity {
     public static final String EXTRA_SET_ID = "com.example.albertup.extra.SET_ID";
 
     private static final String TAG = "LogWorkoutActivity";
+    private static final String STATE_OWNER = "state_owner";
     private static final String STATE_EXERCISE_ID = "state_exercise_id";
     private static final int[] QUICK_PICKS = {5, 10, 15, 20};
 
     private WorkoutRepository repository;
+    private String owner;
     /** Set being edited, or null when logging a new one. */
     @Nullable
     private WorkoutSet editingSet;
@@ -88,7 +92,9 @@ public class LogWorkoutActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         repository = WorkoutRepository.getInstance(this);
-        if (!readIntentExtras()) {
+        owner = savedInstanceState == null ? repository.getOwner()
+                : savedInstanceState.getString(STATE_OWNER, repository.getOwner());
+        if (!checkOwner() || !readIntentExtras()) {
             return;
         }
 
@@ -118,6 +124,7 @@ public class LogWorkoutActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(STATE_EXERCISE_ID, selectedExercise.getId());
+        outState.putString(STATE_OWNER, owner);
     }
 
     /** Validates the launch extras. Returns false (and closes the screen) when invalid. */
@@ -127,7 +134,7 @@ public class LogWorkoutActivity extends AppCompatActivity {
             long setId = intent.getLongExtra(EXTRA_SET_ID, -1L);
             editingSet = setId > 0 ? repository.getSet(setId) : null;
             if (editingSet == null) {
-                Toast.makeText(this, R.string.error_set_not_found, Toast.LENGTH_LONG).show();
+                Toast.makeText(this, R.string.error_set_not_found, Toast.LENGTH_SHORT).show();
                 setResult(RESULT_CANCELED);
                 finish();
                 return false;
@@ -336,12 +343,15 @@ public class LogWorkoutActivity extends AppCompatActivity {
         Integer reps = RepsPolicy.parse(etReps.getText());
         if (reps == null) {
             tilReps.setError(getString(R.string.error_reps_empty));
+            Toast.makeText(this, R.string.error_reps_empty, Toast.LENGTH_SHORT).show();
             etReps.requestFocus();
             return;
         }
         if (!RepsPolicy.isValid(reps)) {
-            tilReps.setError(getString(R.string.error_reps_range,
-                    RepsPolicy.MIN_REPS, RepsPolicy.MAX_REPS));
+            String message = getString(R.string.error_reps_range,
+                    RepsPolicy.MIN_REPS, RepsPolicy.MAX_REPS);
+            tilReps.setError(message);
+            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
             etReps.requestFocus();
             return;
         }
@@ -359,30 +369,52 @@ public class LogWorkoutActivity extends AppCompatActivity {
     }
 
     private void save(int reps) {
-        if (saving) {
+        if (saving || !checkOwner()) {
             return;
         }
         saving = true;
         btnSave.setEnabled(false);
 
-        LoggedSetResult result;
-        if (editingSet == null) {
-            int previousBest = repository.getBestReps(selectedExercise);
-            WorkoutSet created = repository.addSet(selectedExercise, reps,
-                    System.currentTimeMillis());
-            result = new LoggedSetResult(LoggedSetResult.Action.CREATED, created,
-                    WorkoutStats.isNewRecord(reps, previousBest));
-        } else {
-            boolean updated = repository.updateSet(editingSet.getId(), selectedExercise, reps);
-            WorkoutSet saved = updated ? repository.getSet(editingSet.getId()) : null;
-            if (saved == null) {
-                Toast.makeText(this, R.string.error_set_not_found, Toast.LENGTH_LONG).show();
-                setResult(RESULT_CANCELED);
-                finish();
-                return;
+        try {
+            LoggedSetResult result;
+            if (editingSet == null) {
+                int previousBest = repository.getBestReps(selectedExercise);
+                WorkoutSet created = repository.addSet(selectedExercise, reps,
+                        System.currentTimeMillis());
+                result = new LoggedSetResult(LoggedSetResult.Action.CREATED, created,
+                        WorkoutStats.isNewRecord(reps, previousBest), owner);
+            } else {
+                boolean updated = repository.updateSet(editingSet.getId(), selectedExercise, reps);
+                WorkoutSet saved = updated ? repository.getSet(editingSet.getId()) : null;
+                if (saved == null) {
+                    setUnavailable();
+                    return;
+                }
+                result = new LoggedSetResult(LoggedSetResult.Action.UPDATED, saved, false, owner);
             }
-            result = new LoggedSetResult(LoggedSetResult.Action.UPDATED, saved, false);
+            finishWithResult(result);
+        } catch (SQLiteException e) {
+            Toast.makeText(this, R.string.error_set_storage, Toast.LENGTH_SHORT).show();
+            saving = false;
+            btnSave.setEnabled(true);
         }
+    }
+
+    private boolean checkOwner() {
+        if (owner.equals(repository.getOwner())) {
+            return true;
+        }
+        Toast.makeText(this, R.string.error_account_changed, Toast.LENGTH_SHORT).show();
+        finish();
+        return false;
+    }
+
+    private void setUnavailable() {
+        Toast.makeText(this, R.string.error_set_not_found, Toast.LENGTH_SHORT).show();
+        finish();
+    }
+
+    private void finishWithResult(LoggedSetResult result) {
         discardChangesCallback.setEnabled(false);
         setResult(RESULT_OK, result.toIntent());
         finish();
@@ -399,11 +431,19 @@ public class LogWorkoutActivity extends AppCompatActivity {
                         Formats.exerciseCount(this, set.getExercise(), set.getReps()),
                         Formats.dateTime(this, set.getPerformedAt())))
                 .setPositiveButton(R.string.action_delete, (dialog, which) -> {
-                    repository.deleteSet(set.getId());
-                    discardChangesCallback.setEnabled(false);
-                    setResult(RESULT_OK, new LoggedSetResult(
-                            LoggedSetResult.Action.DELETED, set, false).toIntent());
-                    finish();
+                    if (!checkOwner()) {
+                        return;
+                    }
+                    try {
+                        if (repository.deleteSet(set.getId())) {
+                            finishWithResult(new LoggedSetResult(
+                                    LoggedSetResult.Action.DELETED, set, false, owner));
+                        } else {
+                            setUnavailable();
+                        }
+                    } catch (SQLiteException e) {
+                        Toast.makeText(this, R.string.error_set_storage, Toast.LENGTH_SHORT).show();
+                    }
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 .show();
